@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workforce Connect</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-mark">W</span>
+      <span>Workforce Connect</span>
+    </a>
+    <button id="languageButton" class="language-button">தமிழ்</button>
+  </header>
+
+  <main>
+    <!-- Welcome screen -->
+    <section id="welcomeScreen" class="welcome-screen">
+      <div class="welcome-card">
+        <div class="welcome-icon">🤝</div>
+        <p class="eyebrow" data-en="A simple way to find work" data-ta="வேலை தேடுவதற்கான எளிய வழி">A simple way to find work</p>
+
+        <h1 data-en="Welcome to Workforce Connect" data-ta="வொர்க்ஃபோர்ஸ் கனெக்டுக்கு வரவேற்கிறோம்">
+          Welcome to Workforce Connect
+        </h1>
+
+        <p class="welcome-copy"
+          data-en="Find nearby work, meet workers, and discover useful training. No computer knowledge needed."
+          data-ta="அருகிலுள்ள வேலைகளைத் தேடுங்கள். கணினி அறிவு தேவையில்லை.">
+          Find nearby work, meet workers, and discover useful training. No computer knowledge needed.
+        </p>
+
+        <h2 data-en="Choose your language" data-ta="உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்">
+          Choose your language
+        </h2>
+
+        <div class="language-choice">
+          <button class="choice-button selected" data-language="en">English</button>
+          <button class="choice-button" data-language="ta">தமிழ்</button>
+        </div>
+
+        <button id="startButton" class="primary-button wide"
+          data-en="Let's start →" data-ta="தொடங்கலாம் →">
+          Let's start →
+        </button>
+      </div>
+    </section>
+
+    <!-- Main home screen -->
+    <section id="appScreen" class="app-screen hidden">
+
+      <div class="intro">
+        <p class="eyebrow">LOCAL JOBS. REAL PEOPLE.</p>
+        <h1 data-en="What would you like to do?"
+            data-ta="நீங்கள் என்ன செய்ய விரும்புகிறீர்கள்?">
+          What would you like to do?
+        </h1>
+        <p data-en="Choose one. We will guide you step by step."
+           data-ta="ஒன்றைத் தேர்ந்தெடுக்கவும். நாங்கள் வழிகாட்டுவோம்.">
+          Choose one. We will guide you step by step.
+        </p>
+      </div>
+
+<a href="women.html" class="feature-card">
+  <div class="feature-icon">🌸</div>
+  <h3>WomenRise</h3>
+  <p>Turn your skills into a business. Build your brand and find customers.</p>
+  <span>Explore WomenRise →</span>
+</a>
+
+      <div class="action-grid">
+
+        <button class="action-card worker-card" data-view="worker">
+          <span class="action-icon">👷</span>
+          <span class="action-title" data-en="I need a job" data-ta="எனக்கு வேலை வேண்டும்">I need a job</span>
+          <span class="action-desc" data-en="Find work near you" data-ta="அருகில் வேலை தேடுங்கள்">Find work near you</span>
+          <span class="card-arrow">→</span>
+        </button>
+
+        <button class="action-card employer-card" data-view="employer">
+          <span class="action-icon">🏭</span>
+          <span class="action-title" data-en="I need workers" data-ta="எனக்கு தொழிலாளர்கள் தேவை">I need workers</span>
+          <span class="action-desc" data-en="Post a job and find people" data-ta="வேலையைப் பதிவிடுங்கள்">Post a job and find people</span>
+          <span class="card-arrow">→</span>
+        </button>
+
+        <button class="action-card training-card" data-view="training">
+          <span class="action-icon">📚</span>
+          <span class="action-title" data-en="I want to learn" data-ta="நான் கற்றுக்கொள்ள விரும்புகிறேன்">I want to learn</span>
+          <span class="action-desc" data-en="Explore skill training" data-ta="திறன் பயிற்சிகளைப் பாருங்கள்">Explore skill training</span>
+          <span class="card-arrow">→</span>
+        </button>
+
+        <button class="action-card women-card" data-view="business">
+          <span class="action-icon">🌱</span>
+          <span class="action-title" data-en="I want to start a small business" data-ta="சிறு தொழில் தொடங்க விரும்புகிறேன்">I want to start a small business</span>
+          <span class="action-desc" data-en="Get help to grow your talent" data-ta="உங்கள் திறமையை வளர்க்க உதவி பெறுங்கள்">Get help to grow your talent</span>
+          <span class="card-arrow">→</span>
+        </button>
+
+      </div>
+
+      <section id="contentPanel" class="content-panel hidden"></section>
+
+      <footer class="footer"
+        data-en="Need help? Ask someone you trust to help you use this page."
+        data-ta="உதவி வேண்டுமா? நம்பிக்கையான ஒருவரிடம் உதவி கேளுங்கள்.">
+        Need help? Ask someone you trust to help you use this page.
+      </footer>
+
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+</body>
+</html>
