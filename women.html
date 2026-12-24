@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>WomenRise | Workforce Connect</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #fff9f6;
+      color: #333;
+    }
+
+    header {
+      background: white;
+      padding: 20px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #f1e5df;
+    }
+
+    header h2 {
+      color: #bd527b;
+    }
+
+    header a {
+      text-decoration: none;
+      color: #bd527b;
+      font-weight: bold;
+    }
+
+    .hero {
+      padding: 55px 8%;
+      background: #fce8ef;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 38px;
+      color: #a83d68;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: auto;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 35px auto;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      color: #a83d68;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: white;
+      padding: 22px;
+      border-radius: 14px;
+      margin-bottom: 22px;
+      border: 1px solid #f0dfe5;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 15px;
+    }
+
+    .feature {
+      background: white;
+      padding: 20px;
+      border-radius: 14px;
+      border: 1px solid #f0dce4;
+    }
+
+    .feature h3 {
+      color: #a83d68;
+      margin-bottom: 9px;
+    }
+
+    .feature p {
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 15px;
+      background: white;
+    }
+
+    textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    label {
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    button {
+      background: #bd527b;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #a83d68;
+    }
+
+    .secondary {
+      background: #f5e6ec;
+      color: #a83d68;
+    }
+
+    .business-card h3 {
+      color: #a83d68;
+      margin-bottom: 8px;
+    }
+
+    .business-card p {
+      margin: 7px 0;
+      line-height: 1.5;
+    }
+
+    #message {
+      color: #26804d;
+      margin-top: 12px;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #777;
+    }
+
+    .tips li {
+      margin: 12px 0 12px 20px;
+      line-height: 1.5;
+    }
+
+    .business-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .business-actions a {
+      text-decoration: none;
+    }
+
+    @media(max-width: 600px) {
+      .hero h1 {
+        font-size: 29px;
+      }
+
+      header {
+        padding: 18px;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h2>WomenRise 🌸</h2>
+    <a href="STK.html">← Go Back to Workforce Connect</a>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Your Skills. Your Business. Your Future.</h1>
+    <p>
+      Discover women-led businesses, find business partners,
+      join existing teams and get support to grow together.
+    </p>
+  </section>
+
+  <main class="container">
+
+    <!-- FEATURES -->
+    <h2 class="section-title">🌸 What is WomenRise?</h2>
+
+    <div class="grid">
+
+      <div class="feature">
+        <h3>👩‍💼 Join a Business</h3>
+        <p>Find women entrepreneurs looking for team members.</p>
+      </div>
+
+      <div class="feature">
+        <h3>🌱 Find a Partner</h3>
+        <p>Connect with women who want to start a business together.</p>
+      </div>
+
+      <div class="feature">
+        <h3>🫶 Seek Support</h3>
+        <p>Find business guidance, training and resources.</p>
+      </div>
+
+      <div class="feature">
+        <h3>📢 Find Customers</h3>
+        <p>Showcase your products and services.</p>
+      </div>
+
+    </div>
+
+    <!-- BUSINESS IDEA SUGGESTIONS -->
+    <div class="card" style="margin-top:30px;">
+
+      <h2 class="section-title">✨ Discover Your Business Idea</h2>
+
+      <p>Tell us what you're good at!</p>
+
+      <label for="skill">Choose your skill</label>
+
+      <select id="skill">
+        <option value="">Select a skill</option>
+        <option value="tailoring">Tailoring and stitching</option>
+        <option value="cooking">Cooking and baking</option>
+        <option value="crafts">Handmade crafts</option>
+        <option value="beauty">Beauty services</option>
+        <option value="teaching">Teaching and tutoring</option>
+        <option value="other">Other skills</option>
+      </select>
+
+      <button type="button" onclick="suggestIdea()">
+        Suggest an Idea
+      </button>
+
+      <p id="idea" style="margin-top:15px;"></p>
+
+    </div>
+
+    <!-- BUSINESS REGISTRATION -->
+    <div class="card">
+
+      <h2 class="section-title">🏪 List Your Business</h2>
+
+      <p>Introduce your business and connect with other women.</p>
+
+      <form id="businessForm">
+
+        <label for="owner">Your Name</label>
+        <input id="owner" required placeholder="Enter your name">
+
+        <label for="business">Business Name</label>
+        <input id="business" required placeholder="Your business name">
+
+        <label for="category">What do you offer?</label>
+
+        <select id="category" required>
+          <option value="">Choose a category</option>
+          <option>Food and Baking</option>
+          <option>Tailoring and Clothing</option>
+          <option>Handmade Products</option>
+          <option>Beauty Services</option>
+          <option>Teaching</option>
+          <option>Other Services</option>
+        </select>
+
+        <label for="description">Describe your business</label>
+        <textarea id="description" required
+          placeholder="What do you sell or offer?"></textarea>
+
+        <label for="price">Starting Price (₹)</label>
+        <input id="price" type="number" min="0"
+          required placeholder="e.g. 250">
+
+        <label for="area">Your Area / Location</label>
+        <input id="area" required placeholder="Enter your area">
+
+        <label for="phone">Contact Number</label>
+        <input id="phone" type="tel" required
+          placeholder="Enter your mobile number">
+
+        <label for="lookingFor">
+          Are you looking for other women?
+        </label>
+
+        <select id="lookingFor">
+          <option value="No">No, not currently</option>
+          <option value="Yes">Yes, I need team members</option>
+          <option value="Partners">I want business partners</option>
+        </select>
+
+        <label for="supportNeeded">
+          What support do you need?
+        </label>
+
+        <select id="supportNeeded">
+          <option value="None">No support needed</option>
+          <option value="Marketing">Marketing and customers</option>
+          <option value="Funding">Funding information</option>
+          <option value="Training">Business training</option>
+          <option value="Equipment">Equipment and materials</option>
+          <option value="Guidance">Business guidance</option>
+        </select>
+
+        <button type="submit">
+          Create My Business Profile
+        </button>
+
+        <p id="message"></p>
+
+      </form>
+
+    </div>
+
+    <!-- GROW TOGETHER -->
+    <div class="card">
+
+      <h2 class="section-title">🤝 Grow Together</h2>
+
+      <p>
+        You don't have to build a business alone.
+        Find women with similar interests, join an existing
+        business or create something new together.
+      </p>
+
+    </div>
+
+    <!-- BUSINESS DIRECTORY -->
+    <h2 class="section-title">💗 Women's Business Directory</h2>
+
+    <p style="margin-bottom:18px;">
+      Explore businesses created by women in the community.
+      Contact them, join their teams or offer support.
+    </p>
+
+    <div id="businessList"></div>
+
+    <!-- LEARNING SECTION -->
+    <div class="card">
+
+      <h2 class="section-title">📚 Learn and Grow</h2>
+
+      <ul class="tips">
+        <li><b>Branding:</b> Build your business identity.</li>
+        <li><b>Pricing:</b> Understand costs and profit.</li>
+        <li><b>Marketing:</b> Promote your products using WhatsApp.</li>
+        <li><b>Packaging:</b> Present your products attractively.</li>
+        <li><b>Customer Service:</b> Build trust with customers.</li>
+      </ul>
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    WomenRise | A part of Workforce Connect 💗
+    <br>
+    Helping women turn skills into opportunities.
+  </footer>
+
+  <!-- CONNECT JAVASCRIPT -->
+  <script src="women.js"></script>
+
+</body>
+</html>
