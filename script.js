@@ -1,10 +1,4 @@
-
-// ===================================
 // WORKFORCE CONNECT
-// Complete application script
-// Supabase database version
-// ===================================
-
 let language = localStorage.getItem("wc-language") || "en";
 let activeView = "";
 let selectedRankingJobId = "";
@@ -17,6 +11,16 @@ const copy = {
   en: {
     workerTitle: "Find a job",
     workerIntro: "Tell us a little about yourself.",
+    dashboardTitle: "My Worker Dashboard",
+    dashboardIntro: "Your profile and job opportunities in one place.",
+    openDashboard: "Open my dashboard",
+    dashboardProfile: "My profile",
+    dashboardJobs: "Jobs you may be interested in",
+    dashboardNoJobs: "No jobs are available yet. Please check again soon.",
+    dashboardBack: "Back to my profile",
+    dashboardLoading: "Loading your dashboard...",
+    dashboardError: "Could not load your dashboard. Please register again or refresh.",
+    dashboardScore: "Match score",
     employerTitle: "Find workers",
     employerIntro: "Post a job and find suitable workers.",
     trainingTitle: "Learn a new skill",
@@ -106,6 +110,16 @@ const copy = {
   ta: {
     workerTitle: "வேலை தேடுங்கள்",
     workerIntro: "உங்களைப் பற்றிய சில விவரங்களைச் சொல்லுங்கள்.",
+    dashboardTitle: "எனது தொழிலாளர் டாஷ்போர்டு",
+    dashboardIntro: "உங்கள் சுயவிவரத்தையும் வேலை வாய்ப்புகளையும் ஒரே இடத்தில் பாருங்கள்.",
+    openDashboard: "எனது டாஷ்போர்டைத் திறக்கவும்",
+    dashboardProfile: "எனது சுயவிவரம்",
+    dashboardJobs: "உங்களுக்கு ஏற்ற வேலை வாய்ப்புகள்",
+    dashboardNoJobs: "இப்போது வேலைகள் இல்லை. மீண்டும் பார்க்கவும்.",
+    dashboardBack: "எனது சுயவிவரத்திற்குத் திரும்பு",
+    dashboardLoading: "உங்கள் டாஷ்போர்டு ஏற்றப்படுகிறது...",
+    dashboardError: "டாஷ்போர்டை ஏற்ற முடியவில்லை. மீண்டும் பதிவு செய்யவும் அல்லது புதுப்பிக்கவும்.",
+    dashboardScore: "பொருத்த மதிப்பெண்",
     employerTitle: "தொழிலாளர்களைக் கண்டறியுங்கள்",
     employerIntro: "வேலையைப் பதிவிட்டு பொருத்தமான தொழிலாளர்களைக் கண்டறியுங்கள்.",
     trainingTitle: "புதிய திறனைக் கற்றுக்கொள்ளுங்கள்",
@@ -331,9 +345,6 @@ function openWhatsApp(phone, message) {
 
 
 // ===================================
-// FORM FIELD CREATION
-// ===================================
-
 function field(
   label,
   name,
@@ -477,8 +488,20 @@ function renderView(view) {
       </form>
 
       <div id="workerFeedback"></div>
+      ${localStorage.getItem("wc-worker-id") ? `
+        <div class="form-actions">
+          <button class="secondary-button" type="button" id="openWorkerDashboard">
+            ${t("openDashboard")}
+          </button>
+        </div>
+      ` : ""}
       <div id="jobsArea"></div>
     `;
+
+    const dashboardButton = document.getElementById("openWorkerDashboard");
+    if (dashboardButton) {
+      dashboardButton.addEventListener("click", renderWorkerDashboard);
+    }
 
     document.getElementById("workerForm")
       .addEventListener("submit", saveWorker);
@@ -545,6 +568,14 @@ function renderView(view) {
   }
 
 
+  // WORKER DASHBOARD
+
+  else if (view === "dashboard") {
+    renderWorkerDashboard();
+    return;
+  }
+
+
   // TRAINING AND BUSINESS
 
   else if (view === "training" || view === "business") {
@@ -585,8 +616,6 @@ function renderView(view) {
     block: "start"
   });
 }
-
-
 // ===================================
 // SAVE WORKER
 // ===================================
@@ -603,7 +632,7 @@ async function saveWorker(event) {
   button.disabled = true;
 
   try {
-    const { error } = await window.supabaseClient
+    const { data: savedWorker, error } = await window.supabaseClient
       .from("workers")
       .insert([{
         name: data.name,
@@ -612,15 +641,31 @@ async function saveWorker(event) {
         skill: data.skill,
         experience: data.experience,
         availability: data.availability
-      }]);
+      }])
+      .select()
+      .single();
 
     if (error) throw error;
+    if (!savedWorker || !savedWorker.id) {
+      throw new Error("Worker profile was saved but its ID was not returned.");
+    }
+
+    // Simple demo access for this browser. This is not a secure login system.
+    localStorage.setItem("wc-worker-id", String(savedWorker.id));
 
     document.getElementById("workerFeedback").innerHTML = `
       <div class="success-note">
         ✓ ${t("saved")}
       </div>
+      <div class="form-actions">
+        <button class="primary-button" type="button" id="savedWorkerDashboard">
+          ${t("openDashboard")}
+        </button>
+      </div>
     `;
+
+    document.getElementById("savedWorkerDashboard")
+      .addEventListener("click", renderWorkerDashboard);
 
     form.reset();
 
@@ -629,6 +674,144 @@ async function saveWorker(event) {
     toast("Could not save profile. Please try again.");
   } finally {
     button.disabled = false;
+  }
+}
+
+
+// ===================================
+// WORKER DASHBOARD
+// ===================================
+
+async function renderWorkerDashboard() {
+  activeView = "dashboard";
+
+  const panel = document.getElementById("contentPanel");
+  if (!panel) return;
+
+  panel.classList.remove("hidden");
+  panel.innerHTML = `
+    ${panelHeader(t("dashboardTitle"), t("dashboardIntro"))}
+    <div class="empty-state">${t("dashboardLoading")}</div>
+  `;
+
+  const workerId = localStorage.getItem("wc-worker-id");
+
+  if (!workerId) {
+    panel.innerHTML = `
+      ${panelHeader(t("dashboardTitle"), t("dashboardIntro"))}
+      <div class="empty-state">${t("dashboardError")}</div>
+    `;
+    return;
+  }
+
+  try {
+    const { data: worker, error } = await window.supabaseClient
+      .from("workers")
+      .select("*")
+      .eq("id", workerId)
+      .maybeSingle();
+
+    if (error) throw error;
+    if (!worker) {
+      localStorage.removeItem("wc-worker-id");
+      panel.innerHTML = `
+        ${panelHeader(t("dashboardTitle"), t("dashboardIntro"))}
+        <div class="empty-state">${t("dashboardError")}</div>
+      `;
+      return;
+    }
+
+    const jobs = await getJobsFromDB();
+
+    panel.innerHTML = `
+      ${panelHeader(t("dashboardTitle"), t("dashboardIntro"))}
+
+      <section class="profile-card" style="margin-top:20px">
+        <div style="width:100%">
+          <h3>${t("dashboardProfile")}</h3>
+          <h2 style="margin-top:10px">${escapeHtml(worker.name)}</h2>
+          <p>${escapeHtml(worker.skill)} · ${escapeHtml(worker.place)}</p>
+          <div class="form-actions" style="margin-top:12px">
+            <span class="tag">${escapeHtml(worker.experience)}</span>
+            <span class="tag">${escapeHtml(worker.availability)}</span>
+          </div>
+          <p style="margin-top:10px">${escapeHtml(worker.phone)}</p>
+        </div>
+      </section>
+
+      <section style="margin-top:28px">
+        <h2>${t("dashboardJobs")}</h2>
+        <div id="workerDashboardJobs"></div>
+      </section>
+
+      <div class="form-actions" style="margin-top:22px">
+        <button class="secondary-button" type="button" id="dashboardBackToProfile">
+          ${t("dashboardBack")}
+        </button>
+      </div>
+    `;
+
+    const jobsArea = panel.querySelector("#workerDashboardJobs");
+
+    if (!jobs.length) {
+      jobsArea.innerHTML = `<div class="empty-state">${t("dashboardNoJobs")}</div>`;
+    } else {
+      const rankedJobs = jobs.map(job => ({
+        ...job,
+        match: calculateScore(worker, job).total
+      })).sort((a, b) => b.match - a.match);
+
+      jobsArea.innerHTML = `
+        <div class="job-list">
+          ${rankedJobs.map(job => `
+            <article class="job-card">
+              <div>
+                <h3>${escapeHtml(job.title)}</h3>
+                <p>${escapeHtml(job.company)} · ${escapeHtml(job.place)}</p>
+                <span class="tag">${escapeHtml(job.pay)}</span>
+                <p style="margin-top:8px">${escapeHtml(job.skill)}</p>
+                <p style="margin-top:6px"><strong>${t("dashboardScore")}: ${job.match}/100</strong></p>
+                ${job.details ? `<p style="margin-top:6px">${escapeHtml(job.details)}</p>` : ""}
+              </div>
+              <button class="small-button" type="button" data-dashboard-apply="${escapeHtml(job.id)}">
+                ${t("apply")}
+              </button>
+            </article>
+          `).join("")}
+        </div>
+      `;
+
+      jobsArea.querySelectorAll("[data-dashboard-apply]").forEach(button => {
+        button.addEventListener("click", () => {
+          const selectedJob = rankedJobs.find(
+            job => String(job.id) === String(button.dataset.dashboardApply)
+          );
+
+          if (!selectedJob || !selectedJob.phone) {
+            toast("Employer contact number is unavailable.");
+            return;
+          }
+
+          const message = language === "ta"
+            ? "வணக்கம்! Workforce Connect தளத்தில் உங்கள் வேலைவாய்ப்பைப் பார்த்தேன். இந்த வேலைக்கு விண்ணப்பிக்க விரும்புகிறேன்."
+            : "Hello! I found your job on Workforce Connect. I am interested in applying for this job.";
+
+          openWhatsApp(selectedJob.phone, message);
+        });
+      });
+    }
+
+    panel.querySelector("#dashboardBackToProfile")
+      .addEventListener("click", () => renderView("worker"));
+
+    panel.scrollIntoView({ behavior: "smooth", block: "start" });
+
+  } catch (error) {
+    console.error("Could not load worker dashboard:", error);
+    panel.innerHTML = `
+      ${panelHeader(t("dashboardTitle"), t("dashboardIntro"))}
+      <div class="empty-state">${t("dashboardError")}</div>
+    `;
   }
 }
 
@@ -778,8 +961,6 @@ function compareExperience(workerExperience, requiredExperience) {
       : t("notMatched")
   };
 }
-
-
 // AVAILABILITY — 15 POINTS
 
 function compareAvailability(workerAvailability, jobAvailability) {
@@ -1192,8 +1373,6 @@ async function renderWorkers() {
     `;
   }
 }
-
-
 // ===================================
 // DISPLAY AVAILABLE JOBS
 // ===================================
