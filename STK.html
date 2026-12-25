@@ -4,245 +4,272 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Workforce Connect</title>
+  <title>Workforce Connect | Opportunities for Everyone</title>
   <link rel="stylesheet" href="style.css">
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-<script src="supabase-config.js" defer></script>
-<script src="script.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="supabase-config.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
 
 <body>
 
+  <!-- HEADER -->
   <header class="topbar">
     <a class="brand" href="#">
       <span class="brand-mark">W</span>
-      <span>Workforce Connect</span>
+      <span>Workforce<span class="brand-light">Connect</span></span>
     </a>
 
-    <button id="languageButton" class="language-button">
-      தமிழ்
-    </button>
+    <div class="header-right">
+      <span class="header-caption">OPPORTUNITY STARTS HERE</span>
+      <button id="languageButton" class="language-button">தமிழ்</button>
+    </div>
   </header>
 
   <main>
 
     <!-- WELCOME SCREEN -->
-
     <section id="welcomeScreen" class="welcome-screen">
 
       <div class="welcome-card">
 
-        <div class="welcome-icon">🤝</div>
+        <div class="welcome-left">
+          <span class="welcome-label">WELCOME TO A BETTER WAY FORWARD</span>
 
-        <p class="eyebrow"
-          data-en="A simple way to find work"
-          data-ta="வேலை தேடுவதற்கான எளிய வழி">
-          A simple way to find work
-        </p>
+          <div class="welcome-icon">🤝</div>
 
-        <h1
-          data-en="Welcome to Workforce Connect"
-          data-ta="வொர்க்ஃபோர்ஸ் கனெக்டுக்கு வரவேற்கிறோம்">
-          Welcome to Workforce Connect
-        </h1>
+          <h1
+            data-en="Connecting people with possibilities."
+            data-ta="மக்களை புதிய வாய்ப்புகளுடன் இணைக்கிறோம்.">
+            Connecting people with possibilities.
+          </h1>
 
-        <p class="welcome-copy"
-          data-en="Find nearby work, meet workers, and discover useful training. No computer knowledge needed."
-          data-ta="அருகிலுள்ள வேலைகளைத் தேடுங்கள், தொழிலாளர்களைக் கண்டறியுங்கள், பயனுள்ள பயிற்சிகளை அறியுங்கள். கணினி அறிவு தேவையில்லை.">
-          Find nearby work, meet workers, and discover useful training. No computer knowledge needed.
-        </p>
+          <p class="welcome-copy"
+            data-en="Find local jobs, connect with workers and discover opportunities to grow. Simple, accessible and made for everyone."
+            data-ta="உள்ளூர் வேலைகளைக் கண்டறியுங்கள், தொழிலாளர்களுடன் இணையுங்கள், வளர்ச்சிக்கான வாய்ப்புகளைப் பெறுங்கள். அனைவருக்கும் எளிமையான சேவை.">
+            Find local jobs, connect with workers and discover opportunities to grow. Simple, accessible and made for everyone.
+          </p>
 
-        <h2
-          data-en="Choose your language"
-          data-ta="உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்">
-          Choose your language
-        </h2>
+          <h2 data-en="Choose your language"
+              data-ta="உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்">
+            Choose your language
+          </h2>
 
-        <div class="language-choice">
-          <button class="choice-button selected"
-            data-language="en">English</button>
+          <div class="language-choice">
+            <button class="choice-button selected" data-language="en">English</button>
+            <button class="choice-button" data-language="ta">தமிழ்</button>
+          </div>
 
-          <button class="choice-button"
-            data-language="ta">தமிழ்</button>
+          <button id="startButton"
+            class="primary-button wide"
+            data-en="Explore opportunities →"
+            data-ta="வாய்ப்புகளைப் பாருங்கள் →">
+            Explore opportunities →
+          </button>
         </div>
 
-        <button id="startButton"
-          class="primary-button wide"
-          data-en="Let's start →"
-          data-ta="தொடங்கலாம் →">
-          Let's start →
-        </button>
+        <div class="welcome-art">
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+
+          <div class="art-center">🤝</div>
+
+          <div class="floating-card float-top">
+            <span>👷</span>
+            <div>
+              <strong>Workers</strong>
+              <small>Skills & talent</small>
+            </div>
+          </div>
+
+          <div class="floating-card float-bottom">
+            <span>🏭</span>
+            <div>
+              <strong>Businesses</strong>
+              <small>People & opportunities</small>
+            </div>
+          </div>
+
+          <div class="art-decoration">✦</div>
+        </div>
 
       </div>
+
+      <p class="welcome-footnote">
+        BUILT FOR LOCAL COMMUNITIES · DESIGNED FOR EVERYONE
+      </p>
+
     </section>
 
 
-    <!-- MAIN HOME SCREEN -->
-
+    <!-- MAIN APPLICATION -->
     <section id="appScreen" class="app-screen hidden">
 
-      <div class="intro">
+      <div class="dashboard-heading">
+        <div>
+          <span class="eyebrow"
+            data-en="YOUR NEXT STEP STARTS HERE"
+            data-ta="உங்கள் அடுத்த படி இங்கே தொடங்குகிறது">
+            YOUR NEXT STEP STARTS HERE
+          </span>
 
-        <p class="eyebrow"
-          data-en="LOCAL JOBS. REAL PEOPLE."
-          data-ta="உள்ளூர் வேலைகள். உண்மையான மனிதர்கள்.">
-          LOCAL JOBS. REAL PEOPLE.
-        </p>
+          <h1
+            data-en="How can we help you today?"
+            data-ta="இன்று நாங்கள் உங்களுக்கு எப்படி உதவலாம்?">
+            How can we help you today?
+          </h1>
 
-        <h1
-          data-en="What would you like to do?"
-          data-ta="நீங்கள் என்ன செய்ய விரும்புகிறீர்கள்?">
-          What would you like to do?
-        </h1>
+          <p
+            data-en="Choose what you need. We'll help you take it forward."
+            data-ta="உங்களுக்குத் தேவையானதைத் தேர்ந்தெடுக்கவும். அடுத்த படிக்கு நாங்கள் வழிகாட்டுவோம்.">
+            Choose what you need. We'll help you take it forward.
+          </p>
+        </div>
 
-        <p
-          data-en="Choose one. We will guide you step by step."
-          data-ta="ஒன்றைத் தேர்ந்தெடுக்கவும். ஒவ்வொரு படியாகவும் நாங்கள் வழிகாட்டுவோம்.">
-          Choose one. We will guide you step by step.
-        </p>
-
+        <div class="dashboard-symbol">✦</div>
       </div>
 
 
+      <!-- SERVICE CARDS -->
       <div class="action-grid">
 
-        <button class="action-card worker-card"
-          data-view="worker">
-
+        <button class="action-card worker-card" data-view="worker">
+          <span class="card-number">01 / WORK</span>
           <span class="action-icon">👷</span>
-
           <span class="action-title"
-            data-en="I need a job"
-            data-ta="எனக்கு வேலை வேண்டும்">
-            I need a job
+            data-en="Find a job"
+            data-ta="வேலை தேடுங்கள்">
+            Find a job
           </span>
-
           <span class="action-desc"
-            data-en="Find work near you"
-            data-ta="உங்கள் அருகில் வேலை தேடுங்கள்">
-            Find work near you
+            data-en="Discover local work opportunities that match your skills."
+            data-ta="உங்கள் திறன்களுக்குப் பொருத்தமான உள்ளூர் வேலை வாய்ப்புகளைக் கண்டறியுங்கள்.">
+            Discover local work opportunities that match your skills.
           </span>
-
-          <span class="card-arrow">→</span>
+          <span class="card-arrow">↗</span>
         </button>
 
 
-        <button class="action-card employer-card"
-          data-view="employer">
-
+        <button class="action-card employer-card" data-view="employer">
+          <span class="card-number">02 / HIRE</span>
           <span class="action-icon">🏭</span>
-
           <span class="action-title"
-            data-en="I need workers"
-            data-ta="எனக்கு தொழிலாளர்கள் தேவை">
-            I need workers
+            data-en="Find workers"
+            data-ta="தொழிலாளர்களைக் கண்டறியுங்கள்">
+            Find workers
           </span>
-
           <span class="action-desc"
-            data-en="Post a job and find people"
-            data-ta="வேலையைப் பதிவிட்டு ஆட்களைத் தேடுங்கள்">
-            Post a job and find people
+            data-en="Connect with people and find the right talent for your business."
+            data-ta="உங்கள் தொழிலுக்குத் தேவையான திறமையான நபர்களுடன் இணையுங்கள்.">
+            Connect with people and find the right talent for your business.
           </span>
-
-          <span class="card-arrow">→</span>
+          <span class="card-arrow">↗</span>
         </button>
 
 
-        <button class="action-card training-card"
-          data-view="training">
-
+        <button class="action-card training-card" data-view="training">
+          <span class="card-number">03 / GROW</span>
           <span class="action-icon">📚</span>
-
           <span class="action-title"
-            data-en="I want to learn"
-            data-ta="நான் கற்றுக்கொள்ள விரும்புகிறேன்">
-            I want to learn
+            data-en="Learn new skills"
+            data-ta="புதிய திறன்களைக் கற்றுக்கொள்ளுங்கள்">
+            Learn new skills
           </span>
-
           <span class="action-desc"
-            data-en="Explore skill training"
-            data-ta="திறன் பயிற்சிகளைப் பாருங்கள்">
-            Explore skill training
+            data-en="Explore training and build skills for better opportunities."
+            data-ta="பயிற்சிகளைப் பார்த்து சிறந்த வாய்ப்புகளுக்கான திறன்களை வளர்த்துக் கொள்ளுங்கள்.">
+            Explore training and build skills for better opportunities.
           </span>
-
-          <span class="card-arrow">→</span>
+          <span class="card-arrow">↗</span>
         </button>
 
 
-        <button class="action-card women-card"
-          data-view="business">
-
+        <button class="action-card women-card" data-view="business">
+          <span class="card-number">04 / CREATE</span>
           <span class="action-icon">🌱</span>
-
           <span class="action-title"
-            data-en="I want to start a small business"
-            data-ta="சிறு தொழில் தொடங்க விரும்புகிறேன்">
-            I want to start a small business
+            data-en="Start a business"
+            data-ta="தொழில் தொடங்குங்கள்">
+            Start a business
           </span>
-
           <span class="action-desc"
-            data-en="Get help to grow your talent"
-            data-ta="உங்கள் திறமையை வளர்க்க உதவி பெறுங்கள்">
-            Get help to grow your talent
+            data-en="Turn your talent into a business and explore new possibilities."
+            data-ta="உங்கள் திறமையைத் தொழிலாக மாற்றி புதிய வாய்ப்புகளைப் பெறுங்கள்.">
+            Turn your talent into a business and explore new possibilities.
           </span>
-
-          <span class="card-arrow">→</span>
+          <span class="card-arrow">↗</span>
         </button>
 
       </div>
 
 
+      <!-- EXISTING JAVASCRIPT CONTENT AREA -->
       <section id="contentPanel"
         class="content-panel hidden"
         aria-live="polite">
       </section>
 
 
-      <footer class="footer">
+      <!-- WOMENRISE -->
+      <section class="womenrise-feature">
 
-        <span
+        <div class="womenrise-visual">
+          <div class="womenrise-big-symbol">♀</div>
+          <span>IDEAS INTO OPPORTUNITIES</span>
+        </div>
+
+        <div class="womenrise-content">
+
+          <span class="womenrise-tag"
+            data-en="A SPECIAL INITIATIVE"
+            data-ta="ஒரு சிறப்புத் திட்டம்">
+            A SPECIAL INITIATIVE
+          </span>
+
+          <h2>WomenRise</h2>
+
+          <h3
+            data-en="Her talent deserves an opportunity."
+            data-ta="அவளது திறமைக்கு ஒரு வாய்ப்பு தேவை.">
+            Her talent deserves an opportunity.
+          </h3>
+
+          <p
+            data-en="A space for women to build businesses, find partners, discover customers and grow independently."
+            data-ta="பெண்கள் தொழில் தொடங்கவும், கூட்டாளிகளைக் கண்டறியவும், வாடிக்கையாளர்களைப் பெறவும், சுயமாக முன்னேறவும் உதவும் தளம்.">
+            A space for women to build businesses, find partners, discover customers and grow independently.
+          </p>
+
+          <div class="womenrise-highlights">
+            <span data-en="💡 Business Ideas" data-ta="💡 தொழில் யோசனைகள்">💡 Business Ideas</span>
+            <span data-en="🤝 Find Partners" data-ta="🤝 கூட்டாளிகள்">🤝 Find Partners</span>
+            <span data-en="🌱 Get Support" data-ta="🌱 ஆதரவு">🌱 Get Support</span>
+          </div>
+
+          <a href="women.html" class="womenrise-button"
+            data-en="Explore WomenRise ↗"
+            data-ta="WomenRise-ஐப் பாருங்கள் ↗">
+            Explore WomenRise ↗
+          </a>
+
+        </div>
+
+      </section>
+
+
+      <footer class="footer">
+        <p
           data-en="Need help? Ask someone you trust to help you use this page."
           data-ta="உதவி வேண்டுமா? இந்தப் பக்கத்தைப் பயன்படுத்த நம்பிக்கையான ஒருவரிடம் உதவி கேளுங்கள்.">
           Need help? Ask someone you trust to help you use this page.
-        </span>
-
-        <br><br>
-
-        <section class="womenrise-feature">
-  <div class="womenrise-content">
-    <span class="womenrise-tag">SPECIAL INITIATIVE</span>
-    <h2>♀ WomenRise</h2>
-    <h3>Her skills. Her dreams. Her future.</h3>
-    <p>
-      Helping women turn their talents into opportunities,
-      build businesses and grow independently.
-    </p>
-
-    <div class="womenrise-highlights">
-      <span>💡 Business Ideas</span>
-      <span>🤝 Find Partners</span>
-      <span>🌱 Seek Support</span>
-      <span>🛍️ Find Customers</span>
-    </div>
-
-    <a href="women.html" class="womenrise-button">
-      Explore WomenRise →
-    </a>
-  </div>
-</section>
-          WomenRise – Grow Your Business
-        </a>
-
+        </p>
+        <span>WORKFORCE CONNECT · OPPORTUNITIES FOR EVERYONE</span>
       </footer>
 
     </section>
 
   </main>
-
-  <div id="toast" class="toast"
-    role="status" aria-live="polite">
-  </div>
 
 </body>
 </html>

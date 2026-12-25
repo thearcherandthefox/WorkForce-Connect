@@ -1,17 +1,13 @@
 
 // ===================================
 // WORKFORCE CONNECT
-// No email login or password required
+// Complete application script
+// Supabase database version
 // ===================================
 
 let language = localStorage.getItem("wc-language") || "en";
 let activeView = "";
-
-const storageKeys = {
-  workers: "wc-workers",
-  jobs: "wc-jobs"
-};
-
+let selectedRankingJobId = "";
 
 // ===================================
 // TRANSLATIONS
@@ -69,18 +65,27 @@ const copy = {
     apply: "I'm interested",
 
     rankingTitle: "Worker ranking",
-    rankingDescription: "Workers are ranked according to how well they match your job requirements.",
+    rankingDescription:
+      "Workers are ranked according to how well they match your job requirements.",
+
     score: "Match score",
     skillMatch: "Skill match",
     experienceMatch: "Experience",
     availabilityMatch: "Availability",
     locationMatch: "Location",
+    profileMatch: "Profile completeness",
+
     matched: "Matched",
     partial: "Partial match",
     notMatched: "Not matched",
+
     bestMatch: "Best match",
     noJob: "Post a job first to see ranked worker profiles.",
     contact: "Contact worker",
+    selectJob: "Select a job to rank workers",
+
+    loading: "Loading...",
+    loadError: "Could not load data. Please refresh and try again.",
 
     training: [
       "Basic computer and smartphone use",
@@ -149,18 +154,27 @@ const copy = {
     apply: "எனக்கு விருப்பம்",
 
     rankingTitle: "தொழிலாளர் தரவரிசை",
-    rankingDescription: "வேலைக்குத் தேவையான திறன்களின் அடிப்படையில் தொழிலாளர்கள் வரிசைப்படுத்தப்படுகிறார்கள்.",
+    rankingDescription:
+      "வேலைக்குத் தேவையான திறன்களின் அடிப்படையில் தொழிலாளர்கள் வரிசைப்படுத்தப்படுகிறார்கள்.",
+
     score: "பொருத்த மதிப்பெண்",
     skillMatch: "திறன் பொருத்தம்",
     experienceMatch: "அனுபவம்",
     availabilityMatch: "வேலை நேரம்",
     locationMatch: "இடம்",
+    profileMatch: "சுயவிவர நிறைவு",
+
     matched: "பொருந்துகிறது",
     partial: "ஓரளவு பொருந்துகிறது",
     notMatched: "பொருந்தவில்லை",
+
     bestMatch: "சிறந்த பொருத்தம்",
     noJob: "தொழிலாளர்களின் தரவரிசையைப் பார்க்க முதலில் வேலையைப் பதிவிடவும்.",
     contact: "தொழிலாளரைத் தொடர்புகொள்ளுங்கள்",
+    selectJob: "தொழிலாளர்களை வரிசைப்படுத்த வேலையைத் தேர்ந்தெடுக்கவும்",
+
+    loading: "ஏற்றப்படுகிறது...",
+    loadError: "தரவுகளை ஏற்ற முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
 
     training: [
       "அடிப்படை கணினி மற்றும் கைபேசி பயன்பாடு",
@@ -180,26 +194,14 @@ const copy = {
 };
 
 
+// ===================================
+// TRANSLATION HELPER
+// ===================================
+
 function t(key) {
   return copy[language][key] || copy.en[key] || key;
 }
 
-
-// ===================================
-// STORAGE
-// ===================================
-
-function read(key) {
-  try {
-    return JSON.parse(localStorage.getItem(key) || "[]");
-  } catch {
-    return [];
-  }
-}
-
-function write(key, value) {
-  localStorage.setItem(key, JSON.stringify(value));
-}
 
 // ===================================
 // SUPABASE DATABASE HELPERS
@@ -212,8 +214,10 @@ async function getWorkersFromDB() {
     .order("created_at", { ascending: false });
 
   if (error) throw error;
-  return data;
+
+  return data || [];
 }
+
 
 async function getJobsFromDB() {
   const { data, error } = await window.supabaseClient
@@ -223,7 +227,7 @@ async function getJobsFromDB() {
 
   if (error) throw error;
 
-  return data.map(job => ({
+  return (data || []).map(job => ({
     ...job,
     requiredExperience: job.required_experience
   }));
@@ -236,6 +240,7 @@ async function getJobsFromDB() {
 
 function setLanguage(next) {
   language = next;
+
   localStorage.setItem("wc-language", language);
 
   document.documentElement.lang =
@@ -252,8 +257,13 @@ function setLanguage(next) {
     );
   });
 
-  document.getElementById("languageButton").textContent =
-    language === "en" ? "தமிழ்" : "English";
+  const languageButton =
+    document.getElementById("languageButton");
+
+  if (languageButton) {
+    languageButton.textContent =
+      language === "en" ? "தமிழ்" : "English";
+  }
 
   if (activeView) {
     renderView(activeView);
@@ -267,6 +277,8 @@ function setLanguage(next) {
 
 function toast(message) {
   const el = document.getElementById("toast");
+
+  if (!el) return;
 
   el.textContent = message;
   el.classList.add("show");
@@ -322,7 +334,14 @@ function openWhatsApp(phone, message) {
 // FORM FIELD CREATION
 // ===================================
 
-function field(label, name, type = "text", required = true, options = null, full = false) {
+function field(
+  label,
+  name,
+  type = "text",
+  required = true,
+  options = null,
+  full = false
+) {
   let control = "";
 
   if (options) {
@@ -341,7 +360,10 @@ function field(label, name, type = "text", required = true, options = null, full
     `;
   } else if (type === "textarea") {
     control = `
-      <textarea name="${name}" ${required ? "required" : ""}></textarea>
+      <textarea
+        name="${name}"
+        ${required ? "required" : ""}
+      ></textarea>
     `;
   } else {
     control = `
@@ -361,6 +383,7 @@ function field(label, name, type = "text", required = true, options = null, full
       <label>
         ${escapeHtml(label)}${required ? " *" : ""}
       </label>
+
       ${control}
     </div>
   `;
@@ -374,6 +397,7 @@ function field(label, name, type = "text", required = true, options = null, full
 function panelHeader(title, intro) {
   return `
     <div class="panel-head">
+
       <div>
         <h2>${title}</h2>
         <p>${intro}</p>
@@ -382,6 +406,7 @@ function panelHeader(title, intro) {
       <button class="back-button" data-back type="button">
         ${t("back")}
       </button>
+
     </div>
   `;
 }
@@ -395,7 +420,11 @@ function renderView(view) {
   activeView = view;
 
   const panel = document.getElementById("contentPanel");
+
+  if (!panel) return;
+
   panel.classList.remove("hidden");
+
 
   // WORKER REGISTRATION
 
@@ -404,6 +433,7 @@ function renderView(view) {
       t("workerTitle"),
       t("workerIntro")
     ) + `
+
       <form id="workerForm">
 
         <div class="form-grid">
@@ -414,16 +444,16 @@ function renderView(view) {
           ${field(t("skill"), "skill")}
 
           ${field(t("experience"), "experience", "text", true, [
-            {value:"New",label:t("exp0")},
-            {value:"Under 1 year",label:t("exp1")},
-            {value:"1–3 years",label:t("exp2")},
-            {value:"3+ years",label:t("exp3")}
+            { value: "New", label: t("exp0") },
+            { value: "Under 1 year", label: t("exp1") },
+            { value: "1–3 years", label: t("exp2") },
+            { value: "3+ years", label: t("exp3") }
           ])}
 
           ${field(t("availability"), "availability", "text", true, [
-            {value:"Any time",label:t("any")},
-            {value:"Day time",label:t("day")},
-            {value:"Evening",label:t("evening")}
+            { value: "Any time", label: t("any") },
+            { value: "Day time", label: t("day") },
+            { value: "Evening", label: t("evening") }
           ])}
 
         </div>
@@ -434,8 +464,11 @@ function renderView(view) {
             ${t("submitProfile")}
           </button>
 
-          <button class="secondary-button"
-            type="button" id="showJobs">
+          <button
+            class="secondary-button"
+            type="button"
+            id="showJobs"
+          >
             ${t("viewJobs")}
           </button>
 
@@ -457,11 +490,12 @@ function renderView(view) {
 
   // EMPLOYER JOB POSTING
 
-  if (view === "employer") {
+  else if (view === "employer") {
     panel.innerHTML = panelHeader(
       t("employerTitle"),
       t("employerIntro")
     ) + `
+
       <form id="jobForm">
 
         <div class="form-grid">
@@ -474,16 +508,16 @@ function renderView(view) {
           ${field(t("phone"), "phone", "tel")}
 
           ${field(t("requiredExperience"), "requiredExperience", "text", true, [
-            {value:"New",label:t("exp0")},
-            {value:"Under 1 year",label:t("exp1")},
-            {value:"1–3 years",label:t("exp2")},
-            {value:"3+ years",label:t("exp3")}
+            { value: "New", label: t("exp0") },
+            { value: "Under 1 year", label: t("exp1") },
+            { value: "1–3 years", label: t("exp2") },
+            { value: "3+ years", label: t("exp3") }
           ])}
 
           ${field(t("preferredAvailability"), "availability", "text", true, [
-            {value:"Any time",label:t("any")},
-            {value:"Day time",label:t("day")},
-            {value:"Evening",label:t("evening")}
+            { value: "Any time", label: t("any") },
+            { value: "Day time", label: t("day") },
+            { value: "Evening", label: t("evening") }
           ])}
 
           ${field(t("details"), "details", "textarea", false, null, true)}
@@ -491,9 +525,11 @@ function renderView(view) {
         </div>
 
         <div class="form-actions">
+
           <button class="primary-button" type="submit">
             ${t("postJob")}
           </button>
+
         </div>
 
       </form>
@@ -511,8 +547,7 @@ function renderView(view) {
 
   // TRAINING AND BUSINESS
 
-  if (view === "training" || view === "business") {
-
+  else if (view === "training" || view === "business") {
     const title = view === "training"
       ? t("trainingTitle")
       : t("businessTitle");
@@ -524,6 +559,7 @@ function renderView(view) {
     const items = copy[language][view];
 
     panel.innerHTML = panelHeader(title, intro) + `
+
       <div class="simple-list">
 
         ${items.map((item, i) => `
@@ -531,8 +567,8 @@ function renderView(view) {
 
             <span class="action-icon">
               ${view === "training"
-                ? ["📱","🧵","🥫","⚙️","💇"][i]
-                : ["🏷️","🧮","📷","📲"][i]}
+                ? ["📱", "🧵", "🥫", "⚙️", "💇"][i]
+                : ["🏷️", "🧮", "📷", "📲"][i]}
             </span>
 
             <p>${escapeHtml(item)}</p>
@@ -559,175 +595,283 @@ async function saveWorker(event) {
   event.preventDefault();
 
   const form = event.currentTarget;
-  const data = Object.fromEntries(new FormData(form).entries());
+  const data = Object.fromEntries(
+    new FormData(form).entries()
+  );
 
-  const { error } = await window.supabaseClient
-    .from("workers")
-    .insert([{
-      name: data.name,
-      phone: data.phone,
-      place: data.place,
-      skill: data.skill,
-      experience: data.experience,
-      availability: data.availability
-    }]);
+  const button = form.querySelector('[type="submit"]');
+  button.disabled = true;
 
-  if (error) {
-    console.error(error);
+  try {
+    const { error } = await window.supabaseClient
+      .from("workers")
+      .insert([{
+        name: data.name,
+        phone: data.phone,
+        place: data.place,
+        skill: data.skill,
+        experience: data.experience,
+        availability: data.availability
+      }]);
+
+    if (error) throw error;
+
+    document.getElementById("workerFeedback").innerHTML = `
+      <div class="success-note">
+        ✓ ${t("saved")}
+      </div>
+    `;
+
+    form.reset();
+
+  } catch (error) {
+    console.error("Could not save worker:", error);
     toast("Could not save profile. Please try again.");
-    return;
+  } finally {
+    button.disabled = false;
   }
-
-  document.getElementById("workerFeedback").innerHTML = `
-    <div class="success-note">✓ ${t("saved")}</div>
-  `;
-
-  form.reset();
 }
 
 
 // ===================================
 // SAVE JOB
 // ===================================
+
 async function saveJob(event) {
   event.preventDefault();
 
   const form = event.currentTarget;
-  const data = Object.fromEntries(new FormData(form).entries());
-
-  const { error } = await window.supabaseClient
-    .from("jobs")
-    .insert([{
-      company: data.company,
-      title: data.title,
-      place: data.place,
-      pay: data.pay,
-      skill: data.skill,
-      phone: data.phone,
-      required_experience: data.requiredExperience,
-      availability: data.availability,
-      details: data.details
-    }]);
-
-  if (error) {
-    console.error(error);
-    toast("Could not post job. Please try again.");
-    return;
-  }
-
-  toast("Job posted successfully!");
-  form.reset();
-  await renderWorkers();
-}
-
-// ===================================
-// WORKER RANKING SYSTEM
-// ===================================
-
-function experienceLevel(value) {
-  const levels = {
-    "New": 0,
-    "Under 1 year": 1,
-    "1–3 years": 2,
-    "1-3 years": 2,
-    "3+ years": 3
-  };
-
-  return levels[value] ?? 0;
-}
-
-
-function compareSkills(workerSkill, jobSkill) {
-  const worker = String(workerSkill || "").toLowerCase().trim();
-  const job = String(jobSkill || "").toLowerCase().trim();
-
-  if (!worker || !job) {
-    return {score: 0, status: t("notMatched")};
-  }
-
-  const workerWords = worker.split(/[,;\/\s]+/).filter(Boolean);
-  const jobWords = job.split(/[,;\/\s]+/).filter(Boolean);
-
-  const matches = jobWords.filter(word =>
-    workerWords.some(w =>
-      w === word || w.includes(word) || word.includes(w)
-    )
+  const data = Object.fromEntries(
+    new FormData(form).entries()
   );
 
-  const percentage = matches.length / jobWords.length;
+  const button = form.querySelector('[type="submit"]');
+  button.disabled = true;
 
-  if (worker === job || worker.includes(job) || job.includes(worker)) {
-    return {score: 50, status: t("matched")};
+  try {
+    const { data: insertedJob, error } =
+      await window.supabaseClient
+        .from("jobs")
+        .insert([{
+          company: data.company,
+          title: data.title,
+          place: data.place,
+          pay: data.pay,
+          skill: data.skill,
+          phone: data.phone,
+          required_experience: data.requiredExperience,
+          availability: data.availability,
+          details: data.details
+        }])
+        .select()
+        .single();
+
+    if (error) throw error;
+
+    selectedRankingJobId = insertedJob
+      ? String(insertedJob.id)
+      : "";
+
+    document.getElementById("employerFeedback").innerHTML = `
+      <div class="success-note">
+        ✓ ${t("posted")}
+      </div>
+    `;
+
+    form.reset();
+
+    await renderWorkers();
+
+  } catch (error) {
+    console.error("Could not post job:", error);
+    toast("Could not post job. Please try again.");
+  } finally {
+    button.disabled = false;
+  }
+}
+
+
+// ===================================
+// WORKER MATCHING SYSTEM
+// ===================================
+
+function normalize(value) {
+  return String(value || "")
+    .toLowerCase()
+    .trim()
+    .replace(/[–—]/g, "-")
+    .replace(/\s+/g, " ");
+}
+
+
+// SKILL MATCHING — 40 POINTS
+
+function compareSkills(workerSkill, jobSkill) {
+  const worker = normalize(workerSkill);
+  const job = normalize(jobSkill);
+
+  if (!worker || !job) {
+    return { score: 0, status: t("notMatched") };
   }
 
-  if (percentage >= 0.5) {
-    return {score: 35, status: t("partial")};
-  }
+  const workerSkills = worker.split(/[,;/]+/)
+    .map(s => s.trim())
+    .filter(Boolean);
 
-  if (matches.length > 0) {
-    return {score: 20, status: t("partial")};
-  }
+  const jobSkills = job.split(/[,;/]+/)
+    .map(s => s.trim())
+    .filter(Boolean);
 
-  return {score: 0, status: t("notMatched")};
+  let matches = 0;
+
+  jobSkills.forEach(required => {
+    if (workerSkills.some(skill => skill === required)) {
+      matches++;
+    }
+  });
+
+  const percentage = matches / jobSkills.length;
+  const score = Math.round(percentage * 40);
+
+  return {
+    score,
+    status: percentage === 1
+      ? t("matched")
+      : percentage > 0
+        ? t("partial")
+        : t("notMatched")
+  };
+}
+
+
+// EXPERIENCE — 25 POINTS
+
+function experienceYears(value) {
+  const v = normalize(value);
+
+  if (v === "new" || v === "fresher") return 0;
+  if (v.includes("under 1")) return 0.5;
+  if (v.includes("1-3")) return 2;
+  if (v.includes("3+")) return 4;
+
+  const number = parseFloat(v);
+
+  return Number.isFinite(number) ? number : 0;
 }
 
 
 function compareExperience(workerExperience, requiredExperience) {
-  const worker = experienceLevel(workerExperience);
-  const required = experienceLevel(requiredExperience);
+  const worker = experienceYears(workerExperience);
+  const required = experienceYears(requiredExperience);
 
   if (worker >= required) {
-    return {score: 30, status: t("matched")};
+    return { score: 25, status: t("matched") };
   }
 
-  if (required - worker === 1) {
-    return {score: 15, status: t("partial")};
-  }
+  const ratio = required === 0 ? 1 : worker / required;
+  const score = Math.round(Math.max(0, ratio) * 25);
 
-  return {score: 0, status: t("notMatched")};
+  return {
+    score,
+    status: score > 0
+      ? t("partial")
+      : t("notMatched")
+  };
 }
 
+
+// AVAILABILITY — 15 POINTS
 
 function compareAvailability(workerAvailability, jobAvailability) {
-  if (
-    !jobAvailability ||
-    jobAvailability === "Any time" ||
-    workerAvailability === "Any time" ||
-    workerAvailability === jobAvailability
-  ) {
-    return {score: 10, status: t("matched")};
-  }
-
-  return {score: 0, status: t("notMatched")};
-}
-
-
-function compareLocation(workerPlace, jobPlace) {
-  const worker = String(workerPlace || "").toLowerCase().trim();
-  const job = String(jobPlace || "").toLowerCase().trim();
+  const worker = normalize(workerAvailability);
+  const job = normalize(jobAvailability);
 
   if (!worker || !job) {
-    return {score: 0, status: t("notMatched")};
+    return { score: 0, status: t("notMatched") };
   }
 
-  if (
-    worker === job ||
-    worker.includes(job) ||
-    job.includes(worker)
-  ) {
-    return {score: 10, status: t("matched")};
+  if (job === "any time" || worker === job) {
+    return { score: 15, status: t("matched") };
   }
 
-  return {score: 0, status: t("notMatched")};
+  if (worker === "any time") {
+    return { score: 12, status: t("partial") };
+  }
+
+  return { score: 0, status: t("notMatched") };
 }
 
 
+// LOCATION — 15 POINTS
+
+function compareLocation(workerPlace, jobPlace) {
+  const worker = normalize(workerPlace);
+  const job = normalize(jobPlace);
+
+  if (!worker || !job) {
+    return { score: 0, status: t("notMatched") };
+  }
+
+  if (worker === job) {
+    return { score: 15, status: t("matched") };
+  }
+
+  const workerParts = worker.split(/[,\s]+/);
+  const jobParts = job.split(/[,\s]+/);
+
+  const common = workerParts.filter(part =>
+    part.length > 2 && jobParts.includes(part)
+  );
+
+  if (common.length > 0) {
+    return { score: 8, status: t("partial") };
+  }
+
+  return { score: 0, status: t("notMatched") };
+}
+
+
+// PROFILE COMPLETENESS — 5 POINTS
+
+function compareProfile(worker) {
+  // Phone number is deliberately excluded:
+  // workers should not receive a better score
+  // just for sharing their contact number.
+
+  const fields = [
+    worker.name,
+    worker.place,
+    worker.skill,
+    worker.experience,
+    worker.availability
+  ];
+
+  const filled = fields.filter(value =>
+    String(value || "").trim() !== ""
+  ).length;
+
+  const score = Math.round((filled / fields.length) * 5);
+
+  return {
+    score,
+    status: score === 5
+      ? t("matched")
+      : t("partial")
+  };
+}
+
+
+// FINAL MATCH SCORE — 100 POINTS
+
 function calculateScore(worker, job) {
-  const skills = compareSkills(worker.skill, job.skill);
+  const skills = compareSkills(
+    worker.skill,
+    job.skill
+  );
 
   const experience = compareExperience(
     worker.experience,
-    job.requiredExperience
+    job.requiredExperience ?? job.required_experience
   );
 
   const availability = compareAvailability(
@@ -740,18 +884,22 @@ function calculateScore(worker, job) {
     job.place
   );
 
+  const profile = compareProfile(worker);
+
   const total =
     skills.score +
     experience.score +
     availability.score +
-    location.score;
+    location.score +
+    profile.score;
 
   return {
     total,
     skills,
     experience,
     availability,
-    location
+    location,
+    profile
   };
 }
 
@@ -760,14 +908,15 @@ function calculateScore(worker, job) {
 // DISPLAY RANKED WORKERS
 // ===================================
 
-
 async function renderWorkers() {
   const area = document.getElementById("workerProfiles");
 
   if (!area) return;
 
   area.innerHTML = `
-    <div class="empty-state">Loading worker profiles...</div>
+    <div class="empty-state">
+      ${t("loading")}
+    </div>
   `;
 
   try {
@@ -776,19 +925,12 @@ async function renderWorkers() {
       getJobsFromDB()
     ]);
 
-    if (!workers.length) {
-      area.innerHTML = `
-        <h3>${t("workersTitle")}</h3>
-        <div class="empty-state">
-          ${t("noWorkers")}
-        </div>
-      `;
-      return;
-    }
+    // NO JOBS
 
     if (!jobs.length) {
       area.innerHTML = `
         <h3>${t("workersTitle")}</h3>
+
         <div class="empty-state">
           ${t("noJob")}
         </div>
@@ -796,14 +938,20 @@ async function renderWorkers() {
       return;
     }
 
-    const job = jobs[0];
 
-    const rankedWorkers = workers
-      .map(worker => ({
-        ...worker,
-        result: calculateScore(worker, job)
-      }))
-      .sort((a, b) => b.result.total - a.result.total);
+    // SELECT THE CURRENT JOB
+
+    const selectedJob = jobs.find(
+      job => String(job.id) === String(selectedRankingJobId)
+    );
+
+    const job = selectedJob || jobs[0];
+
+    selectedRankingJobId = String(job.id);
+
+
+    // RENDER THE JOB DROPDOWN FIRST.
+    // It will remain visible even when there are no workers.
 
     area.innerHTML = `
       <div style="margin-top:30px">
@@ -814,100 +962,214 @@ async function renderWorkers() {
           ${t("rankingDescription")}
         </p>
 
+        <div style="margin:20px 0">
+
+          <label for="rankingJobSelect">
+            <strong>${t("selectJob")}</strong>
+          </label>
+
+          <select
+            id="rankingJobSelect"
+            style="width:100%;padding:12px;margin-top:8px;border-radius:8px;border:1px solid #ccc"
+          >
+
+            ${jobs.map(item => `
+              <option
+                value="${escapeHtml(String(item.id))}"
+                ${String(item.id) === String(job.id) ? "selected" : ""}
+              >
+                ${escapeHtml(item.title)} — ${escapeHtml(item.company)}
+              </option>
+            `).join("")}
+
+          </select>
+
+        </div>
+
         <div class="success-note">
+
           <strong>${escapeHtml(job.title)}</strong>
           <br>
+
           ${escapeHtml(job.company)} · ${escapeHtml(job.place)}
           <br>
+
           ${escapeHtml(job.pay)}
-        </div>
-
-        <div class="profile-list">
-
-          ${rankedWorkers.map((worker, index) => {
-            const result = worker.result;
-
-            return `
-              <article class="profile-card">
-                <div style="width:100%">
-
-                  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
-
-                    <div>
-                      <h3>
-                        ${index + 1}. ${escapeHtml(worker.name)}
-                      </h3>
-
-                      <p>
-                        ${escapeHtml(worker.skill)}
-                        ·
-                        ${escapeHtml(worker.place)}
-                      </p>
-
-                      <span class="tag">
-                        ${escapeHtml(worker.experience)}
-                      </span>
-
-                      ${index === 0 ? `
-                        <span class="tag">
-                          ⭐ ${t("bestMatch")}
-                        </span>
-                      ` : ""}
-                    </div>
-
-                    <div style="text-align:right">
-                      <strong style="font-size:25px;color:#176b87">
-                        ${result.total}/100
-                      </strong>
-                      <p>${t("score")}</p>
-                    </div>
-
-                  </div>
-
-                  <div style="margin-top:16px;line-height:1.9;font-size:14px">
-
-                    <div>
-                      ✓ ${t("skillMatch")}: ${result.skills.status}
-                      (+${result.skills.score}/50)
-                    </div>
-
-                    <div>
-                      ✓ ${t("experienceMatch")}: ${result.experience.status}
-                      (+${result.experience.score}/30)
-                    </div>
-
-                    <div>
-                      ✓ ${t("availabilityMatch")}: ${result.availability.status}
-                      (+${result.availability.score}/10)
-                    </div>
-
-                    <div>
-                      ✓ ${t("locationMatch")}: ${result.location.status}
-                      (+${result.location.score}/10)
-                    </div>
-
-                  </div>
-
-                  <div class="form-actions">
-                    <button
-                      class="small-button"
-                      type="button"
-                      data-contact="${escapeHtml(worker.phone || "")}">
-                      ${t("contact")}
-                    </button>
-                  </div>
-
-                </div>
-              </article>
-            `;
-          }).join("")}
 
         </div>
+
+        <div id="rankedWorkerList"></div>
+
       </div>
     `;
 
+
+    // JOB DROPDOWN EVENT
+
+    const jobSelector = area.querySelector("#rankingJobSelect");
+
+    jobSelector.addEventListener("change", () => {
+      selectedRankingJobId = jobSelector.value;
+      renderWorkers();
+    });
+
+
+    // NO WORKERS
+
+    if (!workers.length) {
+      area.querySelector("#rankedWorkerList").innerHTML = `
+        <div class="empty-state">
+          ${t("noWorkers")}
+        </div>
+      `;
+
+      return;
+    }
+
+
+    // CALCULATE MATCH SCORES
+
+    const rankedWorkers = workers
+      .map(worker => ({
+        ...worker,
+        result: calculateScore(worker, job)
+      }))
+      .sort((a, b) => b.result.total - a.result.total);
+
+
+    // DISPLAY WORKERS
+
+    const workerList = area.querySelector("#rankedWorkerList");
+
+    workerList.innerHTML = `
+
+      <div class="profile-list">
+
+        ${rankedWorkers.map((worker, index) => {
+          const result = worker.result;
+
+          return `
+
+            <article class="profile-card">
+
+              <div style="width:100%">
+
+                <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+
+                  <div>
+
+                    <h3>
+                      ${index + 1}. ${escapeHtml(worker.name)}
+                    </h3>
+
+                    <p>
+                      ${escapeHtml(worker.skill)}
+                      ·
+                      ${escapeHtml(worker.place)}
+                    </p>
+
+                    <span class="tag">
+                      ${escapeHtml(worker.experience)}
+                    </span>
+
+                    ${index === 0 ? `
+                      <span class="tag">
+                        ⭐ ${t("bestMatch")}
+                      </span>
+                    ` : ""}
+
+                  </div>
+
+                  <div style="text-align:right">
+
+                    <strong style="font-size:25px;color:#176b87">
+                      ${result.total}/100
+                    </strong>
+
+                    <p>${t("score")}</p>
+
+                  </div>
+
+                </div>
+
+
+                <div style="margin-top:16px;line-height:1.9;font-size:14px">
+
+                  <div>
+                    ✓ ${t("skillMatch")}:
+                    ${result.skills.status}
+                    (+${result.skills.score}/40)
+                  </div>
+
+                  <div>
+                    ✓ ${t("experienceMatch")}:
+                    ${result.experience.status}
+                    (+${result.experience.score}/25)
+                  </div>
+
+                  <div>
+                    ✓ ${t("availabilityMatch")}:
+                    ${result.availability.status}
+                    (+${result.availability.score}/15)
+                  </div>
+
+                  <div>
+                    ✓ ${t("locationMatch")}:
+                    ${result.location.status}
+                    (+${result.location.score}/15)
+                  </div>
+
+                  <div>
+                    ✓ ${t("profileMatch")}:
+                    ${result.profile.status}
+                    (+${result.profile.score}/5)
+                  </div>
+
+                </div>
+
+
+                <div style="background:#e8eef0;height:8px;border-radius:10px;margin-top:14px;overflow:hidden">
+
+                  <div style="
+                    width:${result.total}%;
+                    height:100%;
+                    background:#176b87;
+                    border-radius:10px;
+                  "></div>
+
+                </div>
+
+
+                <div class="form-actions">
+
+                  <button
+                    class="small-button"
+                    type="button"
+                    data-contact="${escapeHtml(worker.phone || "")}"
+                  >
+                    ${t("contact")}
+                  </button>
+
+                </div>
+
+              </div>
+
+            </article>
+
+          `;
+        }).join("")}
+
+      </div>
+
+    `;
+
+
+    // WHATSAPP CONTACT BUTTONS
+
     area.querySelectorAll("[data-contact]").forEach(button => {
+
       button.addEventListener("click", () => {
+
         const phone = button.dataset.contact;
 
         const message = language === "ta"
@@ -915,7 +1177,9 @@ async function renderWorkers() {
           : "Hello! I found your profile on Workforce Connect. I would like to discuss a job opportunity with you.";
 
         openWhatsApp(phone, message);
+
       });
+
     });
 
   } catch (error) {
@@ -923,50 +1187,16 @@ async function renderWorkers() {
 
     area.innerHTML = `
       <div class="empty-state">
-        Could not load worker profiles. Please refresh and try again.
+        ${t("loadError")}
       </div>
     `;
   }
 }
 
 
-
 // ===================================
-// SAMPLE JOBS
+// DISPLAY AVAILABLE JOBS
 // ===================================
-
-const sampleJobs = [
-  {
-    id: "sample1",
-    title: "Tailoring Assistant",
-    company: "Local Garment Unit",
-    place: "Coimbatore",
-    pay: "₹500 / day",
-    phone: ""
-  },
-  {
-    id: "sample2",
-    title: "Packing Worker",
-    company: "Food Products Unit",
-    place: "Coimbatore",
-    pay: "₹450 / day",
-    phone: ""
-  },
-  {
-    id: "sample3",
-    title: "Machine Operator",
-    company: "Small Manufacturing Unit",
-    place: "Coimbatore",
-    pay: "₹650 / day",
-    phone: ""
-  }
-];
-
-
-// ===================================
-// DISPLAY JOBS
-// ===================================
-
 
 async function showJobs() {
   const area = document.getElementById("jobsArea");
@@ -974,16 +1204,44 @@ async function showJobs() {
   if (!area) return;
 
   area.innerHTML = `
-    <div class="empty-state">Loading jobs...</div>
+    <div class="empty-state">
+      ${t("loading")}
+    </div>
   `;
 
   try {
-    const databaseJobs = await getJobsFromDB();
+    const jobs = await getJobsFromDB();
 
-    const jobs = [
-      ...sampleJobs,
-      ...databaseJobs
-    ];
+    // NO JOBS
+
+    if (!jobs.length) {
+      area.innerHTML = `
+        <h3>${t("jobsTitle")}</h3>
+
+        <div class="empty-state">
+
+          <div style="font-size:35px">📋</div>
+
+          <h3>
+            ${language === "ta"
+              ? "இப்போது வேலைகள் எதுவும் இல்லை"
+              : "No jobs posted yet"}
+          </h3>
+
+          <p>
+            ${language === "ta"
+              ? "புதிய வேலைவாய்ப்புகள் விரைவில் இங்கே தோன்றும்!"
+              : "New job opportunities will appear here once employers post them!"}
+          </p>
+
+        </div>
+      `;
+
+      return;
+    }
+
+
+    // DISPLAY JOBS
 
     area.innerHTML = `
       <h3>${t("jobsTitle")}</h3>
@@ -991,9 +1249,11 @@ async function showJobs() {
       <div class="job-list">
 
         ${jobs.map(job => `
+
           <article class="job-card">
 
             <div>
+
               <h3>${escapeHtml(job.title)}</h3>
 
               <p>
@@ -1005,25 +1265,41 @@ async function showJobs() {
               <span class="tag">
                 ${escapeHtml(job.pay)}
               </span>
+
+              <p>
+                ${escapeHtml(job.skill)}
+              </p>
+
+              ${job.details ? `
+                <p>${escapeHtml(job.details)}</p>
+              ` : ""}
+
             </div>
 
-            <button class="small-button"
+            <button
+              class="small-button"
               type="button"
-              data-apply="${escapeHtml(job.id)}">
+              data-apply="${escapeHtml(job.id)}"
+            >
               ${t("apply")}
             </button>
 
           </article>
+
         `).join("")}
 
       </div>
     `;
 
-    area.querySelectorAll("[data-apply]").forEach(btn => {
-      btn.addEventListener("click", () => {
+
+    // APPLY THROUGH WHATSAPP
+
+    area.querySelectorAll("[data-apply]").forEach(button => {
+
+      button.addEventListener("click", () => {
 
         const selectedJob = jobs.find(
-          job => String(job.id) === String(btn.dataset.apply)
+          job => String(job.id) === String(button.dataset.apply)
         );
 
         if (!selectedJob || !selectedJob.phone) {
@@ -1032,18 +1308,23 @@ async function showJobs() {
         }
 
         const message = language === "ta"
+
           ? "வணக்கம்! Workforce Connect தளத்தில் உங்கள் வேலைவாய்ப்பைப் பார்த்தேன்.\n\n" +
             "வேலை: " + selectedJob.title + "\n" +
             "நிறுவனம்: " + selectedJob.company + "\n\n" +
             "இந்த வேலைக்கு விண்ணப்பிக்க விரும்புகிறேன். மேலும் விவரங்களைப் பகிரவும்."
+
           : "Hello! I found your job on Workforce Connect.\n\n" +
             "Job: " + selectedJob.title + "\n" +
             "Company: " + selectedJob.company + "\n\n" +
             "I am interested in applying for this job. Please share more details.";
 
         openWhatsApp(selectedJob.phone, message);
+
       });
+
     });
+
 
     area.scrollIntoView({
       behavior: "smooth",
@@ -1055,7 +1336,7 @@ async function showJobs() {
 
     area.innerHTML = `
       <div class="empty-state">
-        Could not load jobs. Please refresh and try again.
+        ${t("loadError")}
       </div>
     `;
   }
@@ -1065,6 +1346,7 @@ async function showJobs() {
 // ===================================
 // BUTTON EVENTS
 // ===================================
+
 
 // START BUTTON
 
@@ -1076,6 +1358,7 @@ document.getElementById("startButton")
 
     document.getElementById("appScreen")
       .classList.remove("hidden");
+
   });
 
 
@@ -1083,27 +1366,37 @@ document.getElementById("startButton")
 
 document.getElementById("languageButton")
   .addEventListener("click", () => {
+
     setLanguage(language === "en" ? "ta" : "en");
+
   });
 
 
 // LANGUAGE CHOICES
 
 document.querySelectorAll(".choice-button")
-  .forEach(btn => {
-    btn.addEventListener("click", () => {
-      setLanguage(btn.dataset.language);
+  .forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      setLanguage(button.dataset.language);
+
     });
+
   });
 
 
 // HOME SCREEN CARDS
 
 document.querySelectorAll("[data-view]")
-  .forEach(btn => {
-    btn.addEventListener("click", () => {
-      renderView(btn.dataset.view);
+  .forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      renderView(button.dataset.view);
+
     });
+
   });
 
 
@@ -1123,7 +1416,9 @@ document.getElementById("contentPanel")
         top: 0,
         behavior: "smooth"
       });
+
     }
+
   });
 
 

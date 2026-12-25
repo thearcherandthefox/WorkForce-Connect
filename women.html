@@ -1,191 +1,603 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>WomenRise | Workforce Connect</title>
 
   <style>
+    :root {
+      --rose: #c87996;
+      --rose-dark: #963f65;
+      --rose-deep: #71314e;
+      --pink: #fbe4ec;
+      --pink-light: #fff0f5;
+      --cream: #fff9f6;
+      --white: #ffffff;
+      --ink: #45323d;
+      --muted: #897681;
+      --line: #f0dce4;
+      --shadow: 0 14px 40px rgba(150,63,101,.08);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: Arial, sans-serif;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      background: #fff9f6;
-      color: #333;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.65;
     }
 
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* HEADER */
+
     header {
-      background: white;
-      padding: 20px 7%;
+      min-height: 76px;
+      padding: 0 7%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid #f1e5df;
+      gap: 15px;
+      flex-wrap: wrap;
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      z-index: 5;
     }
 
     header h2 {
-      color: #bd527b;
+      color: var(--rose-dark);
+      font-size: 23px;
+      letter-spacing: -.7px;
+      font-weight: 850;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
     }
 
     header a {
+      color: var(--rose-dark);
       text-decoration: none;
-      color: #bd527b;
-      font-weight: bold;
+      font-size: 13px;
+      font-weight: 750;
     }
 
+    header a:hover {
+      color: var(--rose);
+    }
+
+    .language-button {
+      background: var(--pink);
+      color: var(--rose-dark);
+      padding: 10px 16px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      font-weight: 750;
+      transition: .2s;
+    }
+
+    .language-button:hover {
+      background: #f5d4e1;
+    }
+
+    /* HERO */
+
     .hero {
-      padding: 55px 8%;
-      background: #fce8ef;
+      position: relative;
+      overflow: hidden;
+      padding: 82px 8% 75px;
+      background: linear-gradient(115deg, #f9dce7, #fff0f4 55%, #f8e5ed);
       text-align: center;
     }
 
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,.38);
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 300px;
+      height: 300px;
+      top: -180px;
+      left: -80px;
+    }
+
+    .hero::after {
+      width: 250px;
+      height: 250px;
+      bottom: -170px;
+      right: -50px;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 790px;
+      margin: auto;
+    }
+
+    .hero-label {
+      display: inline-block;
+      padding: 8px 17px;
+      margin-bottom: 21px;
+      background: rgba(255,255,255,.72);
+      color: var(--rose-dark);
+      border: 1px solid rgba(200,121,150,.22);
+      border-radius: 30px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      font-weight: 850;
+    }
+
     .hero h1 {
-      font-size: 38px;
-      color: #a83d68;
-      margin-bottom: 12px;
+      max-width: 780px;
+      margin: auto auto 19px;
+      color: var(--rose-deep);
+      font-size: clamp(36px, 5vw, 58px);
+      line-height: 1.13;
+      letter-spacing: -2px;
+      font-weight: 850;
     }
 
     .hero p {
-      max-width: 650px;
+      max-width: 660px;
       margin: auto;
-      line-height: 1.7;
+      color: #795a6a;
+      font-size: 16px;
+      line-height: 1.9;
     }
 
+    .hero-decoration {
+      margin-top: 27px;
+      color: var(--rose);
+      font-size: 23px;
+      letter-spacing: 10px;
+    }
+
+    /* MAIN */
+
     .container {
-      max-width: 1000px;
-      margin: 35px auto;
-      padding: 0 20px;
+      max-width: 1120px;
+      margin: auto;
+      padding: 65px 25px;
+    }
+
+    .section-heading {
+      margin-bottom: 26px;
+    }
+
+    .section-label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--rose);
+      font-size: 10px;
+      font-weight: 850;
+      letter-spacing: 2px;
     }
 
     .section-title {
-      color: #a83d68;
-      margin-bottom: 18px;
+      color: var(--rose-deep);
+      font-size: clamp(25px, 3vw, 32px);
+      font-weight: 850;
+      letter-spacing: -.9px;
+      margin-bottom: 12px;
     }
 
-    .card {
-      background: white;
-      padding: 22px;
-      border-radius: 14px;
-      margin-bottom: 22px;
-      border: 1px solid #f0dfe5;
+    .section-description {
+      max-width: 700px;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 14px;
     }
+
+    /* FEATURE CARDS */
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 15px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 17px;
     }
 
     .feature {
+      position: relative;
+      padding: 25px 21px;
+      min-height: 205px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
       background: white;
-      padding: 20px;
-      border-radius: 14px;
-      border: 1px solid #f0dce4;
+      box-shadow: 0 5px 20px rgba(150,63,101,.035);
+      transition: .25s ease;
+    }
+
+    .feature:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+      border-color: #e5b9ca;
+    }
+
+    .feature-icon {
+      width: 47px;
+      height: 47px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      border-radius: 13px;
+      background: var(--pink-light);
+      font-size: 25px;
     }
 
     .feature h3 {
-      color: #a83d68;
+      color: var(--rose-dark);
+      font-size: 16px;
       margin-bottom: 9px;
     }
 
     .feature p {
-      line-height: 1.5;
-      font-size: 14px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.75;
     }
 
-    input, textarea, select {
-      width: 100%;
-      padding: 12px;
-      margin: 8px 0 15px;
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      font-size: 15px;
+    /* GENERAL CARDS */
+
+    .card {
+      padding: 30px;
+      margin: 28px 0;
+      border: 1px solid var(--line);
+      border-radius: 17px;
       background: white;
+      box-shadow: 0 6px 25px rgba(150,63,101,.035);
     }
 
-    textarea {
-      min-height: 85px;
-      resize: vertical;
+    .card-intro {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 22px;
+    }
+
+    /* IDEA GENERATOR */
+
+    .idea-card {
+      background: linear-gradient(125deg, #fff, #fff2f6);
     }
 
     label {
-      font-weight: bold;
+      display: block;
+      color: var(--ink);
+      font-weight: 750;
+      font-size: 13px;
+      margin: 12px 0 7px;
+    }
+
+    input, textarea, select {
+      display: block;
+      width: 100%;
+      padding: 14px 15px;
+      margin: 0 0 17px;
+      border: 1px solid #ead9e0;
+      border-radius: 10px;
       font-size: 14px;
+      color: var(--ink);
+      background: #fffdfd;
+      transition: .2s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: 3px solid rgba(200,121,150,.13);
+      border-color: var(--rose);
+      background: white;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #b5a2ac;
+    }
+
+    textarea {
+      min-height: 105px;
+      resize: vertical;
     }
 
     button {
-      background: #bd527b;
+      background: var(--rose-dark);
       color: white;
-      border: none;
-      padding: 12px 20px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: bold;
+      border: 0;
+      padding: 13px 21px;
+      border-radius: 9px;
+      font-weight: 750;
+      transition: .2s;
     }
 
     button:hover {
-      background: #a83d68;
+      background: var(--rose-deep);
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+      transform: none;
     }
 
     .secondary {
-      background: #f5e6ec;
-      color: #a83d68;
+      background: var(--pink);
+      color: var(--rose-dark);
+    }
+
+    .secondary:hover {
+      background: #f4d3df;
+      color: var(--rose-deep);
+    }
+
+    #idea {
+      margin-top: 17px;
+      padding: 15px 17px;
+      border-radius: 10px;
+      background: var(--pink-light);
+      color: var(--rose-dark);
+      font-weight: 650;
+      line-height: 1.7;
+    }
+
+    #idea:empty {
+      display: none;
+    }
+
+    /* BUSINESS REGISTRATION */
+
+    .register-card {
+      border-top: 4px solid var(--rose);
+    }
+
+    .register-card form {
+      margin-top: 22px;
+    }
+
+    .register-note {
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--pink-light);
+      color: var(--rose-dark);
+      font-size: 12px;
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+
+    #submitBusiness {
+      padding: 15px 24px;
+      background: var(--rose-dark);
+    }
+
+    #message {
+      color: #39815c;
+      margin-top: 13px;
+      font-weight: 750;
+      font-size: 13px;
+    }
+
+    /* GROW TOGETHER */
+
+    .grow-card {
+      display: grid;
+      grid-template-columns: 75px 1fr;
+      align-items: center;
+      gap: 20px;
+      background: linear-gradient(120deg, #fbe4ec, #fff8f8);
+      border-color: #efd2dd;
+    }
+
+    .grow-icon {
+      width: 70px;
+      height: 70px;
+      display: grid;
+      place-items: center;
+      border-radius: 20px;
+      background: white;
+      font-size: 35px;
+    }
+
+    .grow-card p {
+      color: #795a6a;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    /* DIRECTORY */
+
+    #businessList {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 17px;
+      margin-top: 22px;
+    }
+
+    .business-card {
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: white;
+      box-shadow: 0 5px 20px rgba(150,63,101,.04);
+      transition: .2s;
+    }
+
+    .business-card:hover {
+      border-color: #e5b9ca;
+      box-shadow: var(--shadow);
+      transform: translateY(-3px);
     }
 
     .business-card h3 {
-      color: #a83d68;
-      margin-bottom: 8px;
+      color: var(--rose-dark);
+      margin-bottom: 10px;
+      font-size: 18px;
     }
 
     .business-card p {
       margin: 7px 0;
-      line-height: 1.5;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
     }
 
-    #message {
-      color: #26804d;
-      margin-top: 12px;
-      font-weight: bold;
-    }
-
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #777;
-    }
-
-    .tips li {
-      margin: 12px 0 12px 20px;
-      line-height: 1.5;
+    .business-card strong {
+      color: var(--ink);
     }
 
     .business-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 15px;
+      margin-top: 17px;
     }
 
     .business-actions a {
       text-decoration: none;
     }
 
+    .business-actions button {
+      font-size: 12px;
+      padding: 10px 14px;
+    }
+
+    /* LEARN AND GROW */
+
+    .tips {
+      list-style: none;
+      margin-top: 19px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+    }
+
+    .tips li {
+      padding: 15px;
+      border-radius: 10px;
+      background: var(--pink-light);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .tips b {
+      color: var(--rose-dark);
+    }
+
+    /* FOOTER */
+
+    footer {
+      margin-top: 20px;
+      padding: 32px 20px;
+      text-align: center;
+      background: #f9e8ee;
+      color: var(--rose-dark);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    footer span:last-child {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width: 850px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     @media(max-width: 600px) {
-      .hero h1 {
-        font-size: 29px;
+      header {
+        padding: 16px 18px;
       }
 
-      header {
-        padding: 18px;
-        gap: 12px;
-        flex-wrap: wrap;
+      header h2 {
+        font-size: 19px;
+      }
+
+      .header-actions {
+        gap: 11px;
+      }
+
+      header a {
+        font-size: 11px;
+      }
+
+      .hero {
+        padding: 58px 22px;
+      }
+
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      .hero p {
+        font-size: 14px;
+      }
+
+      .container {
+        padding: 42px 17px;
+      }
+
+      .grid,
+      #businessList,
+      .tips {
+        grid-template-columns: 1fr;
+      }
+
+      .feature {
+        min-height: auto;
+      }
+
+      .card {
+        padding: 22px 18px;
+      }
+
+      .grow-card {
+        grid-template-columns: 1fr;
+      }
+
+      .grow-icon {
+        width: 55px;
+        height: 55px;
+        font-size: 27px;
+      }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
       }
     }
   </style>
@@ -193,201 +605,424 @@
 
 <body>
 
-  <!-- HEADER -->
-  <header>
-    <h2>WomenRise 🌸</h2>
-    <a href="STK.html">← Go Back to Workforce Connect</a>
-  </header>
+<header>
+  <h2>WomenRise <span>🌸</span></h2>
 
-  <!-- HERO -->
-  <section class="hero">
-    <h1>Your Skills. Your Business. Your Future.</h1>
-    <p>
-      Discover women-led businesses, find business partners,
-      join existing teams and get support to grow together.
+  <div class="header-actions">
+    <button id="languageButton" class="language-button"
+      type="button">தமிழ்</button>
+
+    <a href="STK.html"
+      data-en="← Workforce Connect"
+      data-ta="← Workforce Connect">
+      ← Workforce Connect
+    </a>
+  </div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="hero-inner">
+
+    <span class="hero-label"
+      data-en="A SPACE TO DREAM. A PLACE TO GROW."
+      data-ta="கனவு காண ஒரு இடம். வளர ஒரு வாய்ப்பு.">
+      A SPACE TO DREAM. A PLACE TO GROW.
+    </span>
+
+    <h1
+      data-en="Her dreams. Her ideas. Her success."
+      data-ta="அவளது கனவுகள். அவளது யோசனைகள். அவளது வெற்றி.">
+      Her dreams. Her ideas. Her success.
+    </h1>
+
+    <p
+      data-en="Every woman has a talent worth sharing. Discover opportunities, build connections, grow your business and create your own future."
+      data-ta="ஒவ்வொரு பெண்ணிடமும் பகிர்ந்து கொள்ள வேண்டிய திறமை உள்ளது. வாய்ப்புகளைக் கண்டறியுங்கள், தொடர்புகளை உருவாக்குங்கள், உங்கள் தொழிலை வளர்த்துக் கொள்ளுங்கள்.">
+      Every woman has a talent worth sharing. Discover opportunities,
+      build connections, grow your business and create your own future.
     </p>
-  </section>
 
-  <main class="container">
+    <div class="hero-decoration">✦ ♡ ✦</div>
+  </div>
+</section>
 
-    <!-- FEATURES -->
-    <h2 class="section-title">🌸 What is WomenRise?</h2>
+
+<main class="container">
+
+  <!-- WHAT IS WOMENRISE -->
+
+  <section>
+    <div class="section-heading">
+      <span class="section-label">DISCOVER · CONNECT · GROW</span>
+
+      <h2 class="section-title"
+        data-en="What can you do with WomenRise?"
+        data-ta="WomenRise மூலம் நீங்கள் என்ன செய்யலாம்?">
+        What can you do with WomenRise?
+      </h2>
+
+      <p class="section-description"
+        data-en="Whether you're starting from scratch or growing an existing business, there's a place for you here."
+        data-ta="நீங்கள் புதிய தொழில் தொடங்கினாலும் அல்லது ஏற்கனவே உள்ள தொழிலை வளர்த்தாலும், இங்கே உங்களுக்கான வாய்ப்பு உள்ளது.">
+        Whether you're starting from scratch or growing an existing business,
+        there's a place for you here.
+      </p>
+    </div>
 
     <div class="grid">
 
       <div class="feature">
-        <h3>👩‍💼 Join a Business</h3>
-        <p>Find women entrepreneurs looking for team members.</p>
+        <div class="feature-icon">👩‍💼</div>
+        <h3 data-en="Join a Business"
+          data-ta="ஒரு தொழிலில் இணையுங்கள்">
+          Join a Business
+        </h3>
+        <p data-en="Find women entrepreneurs looking for team members."
+          data-ta="குழு உறுப்பினர்களைத் தேடும் பெண் தொழில்முனைவோரைக் கண்டறியுங்கள்.">
+          Find women entrepreneurs looking for team members.
+        </p>
       </div>
 
       <div class="feature">
-        <h3>🌱 Find a Partner</h3>
-        <p>Connect with women who want to start a business together.</p>
+        <div class="feature-icon">🌱</div>
+        <h3 data-en="Find a Partner"
+          data-ta="கூட்டாளியைக் கண்டறியுங்கள்">
+          Find a Partner
+        </h3>
+        <p data-en="Connect with women who want to build something together."
+          data-ta="ஒன்றாகத் தொழில் தொடங்க விரும்பும் பெண்களுடன் இணையுங்கள்.">
+          Connect with women who want to build something together.
+        </p>
       </div>
 
       <div class="feature">
-        <h3>🫶 Seek Support</h3>
-        <p>Find business guidance, training and resources.</p>
+        <div class="feature-icon">🫶</div>
+        <h3 data-en="Seek Support"
+          data-ta="ஆதரவைப் பெறுங்கள்">
+          Seek Support
+        </h3>
+        <p data-en="Explore business guidance, training and useful resources."
+          data-ta="தொழில் வழிகாட்டுதல், பயிற்சி மற்றும் பயனுள்ள வளங்களைக் கண்டறியுங்கள்.">
+          Explore business guidance, training and useful resources.
+        </p>
       </div>
 
       <div class="feature">
-        <h3>📢 Find Customers</h3>
-        <p>Showcase your products and services.</p>
+        <div class="feature-icon">🛍️</div>
+        <h3 data-en="Find Customers"
+          data-ta="வாடிக்கையாளர்களைக் கண்டறியுங்கள்">
+          Find Customers
+        </h3>
+        <p data-en="Showcase your products and help more people discover your work."
+          data-ta="உங்கள் தயாரிப்புகளை அறிமுகப்படுத்தி மேலும் பலரைச் சென்றடையுங்கள்.">
+          Showcase your products and help more people discover your work.
+        </p>
       </div>
 
     </div>
+  </section>
 
-    <!-- BUSINESS IDEA SUGGESTIONS -->
-    <div class="card" style="margin-top:30px;">
 
-      <h2 class="section-title">✨ Discover Your Business Idea</h2>
+  <!-- BUSINESS IDEA GENERATOR -->
 
-      <p>Tell us what you're good at!</p>
+  <section class="card idea-card" style="margin-top:48px;">
 
-      <label for="skill">Choose your skill</label>
+    <span class="section-label">YOUR FIRST STEP</span>
 
-      <select id="skill">
-        <option value="">Select a skill</option>
-        <option value="tailoring">Tailoring and stitching</option>
-        <option value="cooking">Cooking and baking</option>
-        <option value="crafts">Handmade crafts</option>
-        <option value="beauty">Beauty services</option>
-        <option value="teaching">Teaching and tutoring</option>
-        <option value="other">Other skills</option>
+    <h2 class="section-title"
+      data-en="✨ Discover your business idea"
+      data-ta="✨ உங்கள் தொழில் யோசனையைக் கண்டறியுங்கள்">
+      ✨ Discover your business idea
+    </h2>
+
+    <p class="card-intro"
+      data-en="Your talent could become your next big opportunity. Tell us what you're good at!"
+      data-ta="உங்கள் திறமை உங்கள் அடுத்த பெரிய வாய்ப்பாக மாறலாம். உங்களுக்கு எதில் திறமை உள்ளது என்று சொல்லுங்கள்!">
+      Your talent could become your next big opportunity.
+      Tell us what you're good at!
+    </p>
+
+    <label for="skill"
+      data-en="What are you interested in?"
+      data-ta="உங்களுக்கு எதில் ஆர்வம் உள்ளது?">
+      What are you interested in?
+    </label>
+
+    <select id="skill">
+      <option value=""
+        data-en="Select a skill"
+        data-ta="திறமையைத் தேர்ந்தெடுக்கவும்">Select a skill</option>
+      <option value="tailoring"
+        data-en="Tailoring and stitching"
+        data-ta="தையல் மற்றும் ஆடை தைத்தல்">Tailoring and stitching</option>
+      <option value="cooking"
+        data-en="Cooking and baking"
+        data-ta="சமையல் மற்றும் பேக்கிங்">Cooking and baking</option>
+      <option value="crafts"
+        data-en="Handmade crafts"
+        data-ta="கைவினைப் பொருட்கள்">Handmade crafts</option>
+      <option value="beauty"
+        data-en="Beauty services"
+        data-ta="அழகுப் பராமரிப்பு சேவைகள்">Beauty services</option>
+      <option value="teaching"
+        data-en="Teaching and tutoring"
+        data-ta="கற்பித்தல் மற்றும் பயிற்சி">Teaching and tutoring</option>
+      <option value="other"
+        data-en="Other skills"
+        data-ta="மற்ற திறமைகள்">Other skills</option>
+    </select>
+
+    <button type="button" onclick="suggestIdea()"
+      data-en="Find my business idea →"
+      data-ta="எனது தொழில் யோசனையைக் கண்டறியுங்கள் →">
+      Find my business idea →
+    </button>
+
+    <p id="idea"></p>
+
+  </section>
+
+
+  <!-- REGISTER BUSINESS -->
+
+  <section class="card register-card">
+
+    <span class="section-label">LET THE WORLD KNOW</span>
+
+    <h2 class="section-title"
+      data-en="🏪 Create your business profile"
+      data-ta="🏪 உங்கள் தொழில் சுயவிவரத்தை உருவாக்குங்கள்">
+      🏪 Create your business profile
+    </h2>
+
+    <p class="card-intro"
+      data-en="Introduce your business, connect with other women and let your work reach new people."
+      data-ta="உங்கள் தொழிலை அறிமுகப்படுத்தி மற்ற பெண்களுடன் இணையுங்கள். உங்கள் தொழிலை மேலும் பலரிடம் கொண்டு செல்லுங்கள்.">
+      Introduce your business, connect with other women
+      and let your work reach new people.
+    </p>
+
+    <div class="register-note"
+      data-en="♡ Share only the contact details you are comfortable making available. Your business information will appear in the community directory."
+      data-ta="♡ நீங்கள் பகிர விரும்பும் தொடர்பு விவரங்களை மட்டும் வழங்குங்கள். உங்கள் தொழில் தகவல்கள் சமூகப் பட்டியலில் காட்டப்படும்.">
+      ♡ Share only the contact details you are comfortable making available.
+      Your business information will appear in the community directory.
+    </div>
+
+    <form id="businessForm">
+
+      <label for="owner" data-en="Your Name" data-ta="உங்கள் பெயர்">Your Name</label>
+      <input id="owner" required
+        data-placeholder-en="Enter your name"
+        data-placeholder-ta="உங்கள் பெயரை உள்ளிடவும்"
+        placeholder="Enter your name">
+
+      <label for="business" data-en="Business Name" data-ta="தொழிலின் பெயர்">Business Name</label>
+      <input id="business" required
+        data-placeholder-en="Your business name"
+        data-placeholder-ta="உங்கள் தொழிலின் பெயர்"
+        placeholder="Your business name">
+
+      <label for="category" data-en="What do you offer?" data-ta="நீங்கள் என்ன வழங்குகிறீர்கள்?">What do you offer?</label>
+
+      <select id="category" required>
+        <option value=""
+          data-en="Choose a category"
+          data-ta="ஒரு வகையைத் தேர்ந்தெடுக்கவும்">Choose a category</option>
+        <option value="Food and Baking" data-en="Food and Baking" data-ta="உணவு மற்றும் பேக்கிங்">Food and Baking</option>
+        <option value="Tailoring and Clothing" data-en="Tailoring and Clothing" data-ta="தையல் மற்றும் ஆடைகள்">Tailoring and Clothing</option>
+        <option value="Handmade Products" data-en="Handmade Products" data-ta="கைவினைப் பொருட்கள்">Handmade Products</option>
+        <option value="Beauty Services" data-en="Beauty Services" data-ta="அழகுப் பராமரிப்பு சேவைகள்">Beauty Services</option>
+        <option value="Teaching" data-en="Teaching" data-ta="கற்பித்தல்">Teaching</option>
+        <option value="Other Services" data-en="Other Services" data-ta="மற்ற சேவைகள்">Other Services</option>
       </select>
 
-      <button type="button" onclick="suggestIdea()">
-        Suggest an Idea
+      <label for="description" data-en="Tell us about your business" data-ta="உங்கள் தொழிலைப் பற்றி சொல்லுங்கள்">Tell us about your business</label>
+      <textarea id="description" required
+        data-placeholder-en="What do you sell or offer?"
+        data-placeholder-ta="நீங்கள் என்ன விற்கிறீர்கள் அல்லது வழங்குகிறீர்கள்?"
+        placeholder="What do you sell or offer?"></textarea>
+
+      <label for="price" data-en="Starting Price (₹)" data-ta="தொடக்க விலை (₹)">Starting Price (₹)</label>
+      <input id="price" type="number" min="0" required
+        data-placeholder-en="e.g. 250"
+        data-placeholder-ta="உதா: 250"
+        placeholder="e.g. 250">
+
+      <label for="area" data-en="Your Area / Location" data-ta="உங்கள் பகுதி / இடம்">Your Area / Location</label>
+      <input id="area" required
+        data-placeholder-en="Enter your area"
+        data-placeholder-ta="உங்கள் பகுதியை உள்ளிடவும்"
+        placeholder="Enter your area">
+
+      <label for="phone" data-en="Contact Number" data-ta="தொடர்பு எண்">Contact Number</label>
+      <input id="phone" type="tel" required
+        data-placeholder-en="Enter your mobile number"
+        data-placeholder-ta="உங்கள் கைபேசி எண்ணை உள்ளிடவும்"
+        placeholder="Enter your mobile number">
+
+      <label for="lookingFor"
+        data-en="Are you looking for other women?"
+        data-ta="மற்ற பெண்களைத் தேடுகிறீர்களா?">
+        Are you looking for other women?
+      </label>
+
+      <select id="lookingFor">
+        <option value="No" data-en="No, not currently" data-ta="இல்லை, தற்போது தேவையில்லை">No, not currently</option>
+        <option value="Yes" data-en="Yes, I need team members" data-ta="ஆம், குழு உறுப்பினர்கள் தேவை">Yes, I need team members</option>
+        <option value="Partners" data-en="I want business partners" data-ta="தொழில் கூட்டாளர்கள் தேவை">I want business partners</option>
+      </select>
+
+      <label for="supportNeeded"
+        data-en="What support do you need?"
+        data-ta="உங்களுக்கு என்ன ஆதரவு தேவை?">
+        What support do you need?
+      </label>
+
+      <select id="supportNeeded">
+        <option value="None" data-en="No support needed" data-ta="ஆதரவு தேவையில்லை">No support needed</option>
+        <option value="Marketing" data-en="Marketing and customers" data-ta="சந்தைப்படுத்தல் மற்றும் வாடிக்கையாளர்கள்">Marketing and customers</option>
+        <option value="Funding" data-en="Funding information" data-ta="நிதி உதவி பற்றிய தகவல்">Funding information</option>
+        <option value="Training" data-en="Business training" data-ta="தொழில் பயிற்சி">Business training</option>
+        <option value="Equipment" data-en="Equipment and materials" data-ta="உபகரணங்கள் மற்றும் பொருட்கள்">Equipment and materials</option>
+        <option value="Guidance" data-en="Business guidance" data-ta="தொழில் வழிகாட்டுதல்">Business guidance</option>
+      </select>
+
+      <button type="submit" id="submitBusiness"
+        data-en="Create My Business Profile →"
+        data-ta="எனது தொழில் சுயவிவரத்தை உருவாக்கவும் →">
+        Create My Business Profile →
       </button>
 
-      <p id="idea" style="margin-top:15px;"></p>
+      <p id="message"></p>
 
-    </div>
+    </form>
+  </section>
 
-    <!-- BUSINESS REGISTRATION -->
-    <div class="card">
 
-      <h2 class="section-title">🏪 List Your Business</h2>
+  <!-- GROW TOGETHER -->
 
-      <p>Introduce your business and connect with other women.</p>
+  <section class="card grow-card">
 
-      <form id="businessForm">
+    <div class="grow-icon">🤝</div>
 
-        <label for="owner">Your Name</label>
-        <input id="owner" required placeholder="Enter your name">
+    <div>
+      <span class="section-label">STRONGER TOGETHER</span>
 
-        <label for="business">Business Name</label>
-        <input id="business" required placeholder="Your business name">
+      <h2 class="section-title"
+        data-en="You don't have to grow alone."
+        data-ta="நீங்கள் தனியாக வளர வேண்டியதில்லை.">
+        You don't have to grow alone.
+      </h2>
 
-        <label for="category">What do you offer?</label>
-
-        <select id="category" required>
-          <option value="">Choose a category</option>
-          <option>Food and Baking</option>
-          <option>Tailoring and Clothing</option>
-          <option>Handmade Products</option>
-          <option>Beauty Services</option>
-          <option>Teaching</option>
-          <option>Other Services</option>
-        </select>
-
-        <label for="description">Describe your business</label>
-        <textarea id="description" required
-          placeholder="What do you sell or offer?"></textarea>
-
-        <label for="price">Starting Price (₹)</label>
-        <input id="price" type="number" min="0"
-          required placeholder="e.g. 250">
-
-        <label for="area">Your Area / Location</label>
-        <input id="area" required placeholder="Enter your area">
-
-        <label for="phone">Contact Number</label>
-        <input id="phone" type="tel" required
-          placeholder="Enter your mobile number">
-
-        <label for="lookingFor">
-          Are you looking for other women?
-        </label>
-
-        <select id="lookingFor">
-          <option value="No">No, not currently</option>
-          <option value="Yes">Yes, I need team members</option>
-          <option value="Partners">I want business partners</option>
-        </select>
-
-        <label for="supportNeeded">
-          What support do you need?
-        </label>
-
-        <select id="supportNeeded">
-          <option value="None">No support needed</option>
-          <option value="Marketing">Marketing and customers</option>
-          <option value="Funding">Funding information</option>
-          <option value="Training">Business training</option>
-          <option value="Equipment">Equipment and materials</option>
-          <option value="Guidance">Business guidance</option>
-        </select>
-
-        <button type="submit">
-          Create My Business Profile
-        </button>
-
-        <p id="message"></p>
-
-      </form>
-
-    </div>
-
-    <!-- GROW TOGETHER -->
-    <div class="card">
-
-      <h2 class="section-title">🤝 Grow Together</h2>
-
-      <p>
-        You don't have to build a business alone.
-        Find women with similar interests, join an existing
-        business or create something new together.
+      <p
+        data-en="Find women with similar interests, join an existing business or create something new together. Sometimes, the right connection makes all the difference."
+        data-ta="ஒத்த ஆர்வமுள்ள பெண்களைக் கண்டறியுங்கள், ஏற்கனவே உள்ள தொழிலில் இணையுங்கள் அல்லது ஒன்றாகப் புதிய தொழிலை உருவாக்குங்கள். சரியான தொடர்பு பெரிய மாற்றத்தை உருவாக்கலாம்.">
+        Find women with similar interests, join an existing business
+        or create something new together. Sometimes, the right
+        connection makes all the difference.
       </p>
-
     </div>
 
-    <!-- BUSINESS DIRECTORY -->
-    <h2 class="section-title">💗 Women's Business Directory</h2>
+  </section>
 
-    <p style="margin-bottom:18px;">
-      Explore businesses created by women in the community.
-      Contact them, join their teams or offer support.
-    </p>
+
+  <!-- DIRECTORY -->
+
+  <section style="margin-top:55px;">
+
+    <div class="section-heading">
+      <span class="section-label">CELEBRATE WOMEN IN BUSINESS</span>
+
+      <h2 class="section-title"
+        data-en="💗 Women's Business Directory"
+        data-ta="💗 பெண்களின் தொழில் பட்டியல்">
+        💗 Women's Business Directory
+      </h2>
+
+      <p class="section-description"
+        data-en="Discover businesses created by women in the community. Explore their work, connect and support one another."
+        data-ta="சமூகத்தில் பெண்கள் தொடங்கிய தொழில்களைக் கண்டறியுங்கள். அவர்களின் பணிகளைப் பாருங்கள், இணையுங்கள், ஒருவருக்கொருவர் ஆதரவளியுங்கள்.">
+        Discover businesses created by women in the community.
+        Explore their work, connect and support one another.
+      </p>
+    </div>
 
     <div id="businessList"></div>
 
-    <!-- LEARNING SECTION -->
-    <div class="card">
+  </section>
 
-      <h2 class="section-title">📚 Learn and Grow</h2>
 
-      <ul class="tips">
-        <li><b>Branding:</b> Build your business identity.</li>
-        <li><b>Pricing:</b> Understand costs and profit.</li>
-        <li><b>Marketing:</b> Promote your products using WhatsApp.</li>
-        <li><b>Packaging:</b> Present your products attractively.</li>
-        <li><b>Customer Service:</b> Build trust with customers.</li>
-      </ul>
+  <!-- LEARN AND GROW -->
 
-    </div>
+  <section class="card" style="margin-top:55px;">
 
-  </main>
+    <span class="section-label">SMALL STEPS. BIG DREAMS.</span>
 
-  <!-- FOOTER -->
-  <footer>
+    <h2 class="section-title"
+      data-en="📚 Learn and Grow"
+      data-ta="📚 கற்றுக்கொண்டு முன்னேறுங்கள்">
+      📚 Learn and Grow
+    </h2>
+
+    <p class="card-intro"
+      data-en="A few simple ideas to help you build a stronger business."
+      data-ta="உங்கள் தொழிலை வலுப்படுத்த உதவும் சில எளிய யோசனைகள்.">
+      A few simple ideas to help you build a stronger business.
+    </p>
+
+    <ul class="tips">
+      <li>
+        <b data-en="Branding:" data-ta="பிராண்டிங்:">Branding:</b>
+        <span data-en="Build your business identity." data-ta="உங்கள் தொழிலுக்கான அடையாளத்தை உருவாக்குங்கள்.">Build your business identity.</span>
+      </li>
+
+      <li>
+        <b data-en="Pricing:" data-ta="விலை நிர்ணயம்:">Pricing:</b>
+        <span data-en="Understand costs and profit." data-ta="செலவு மற்றும் லாபத்தைப் புரிந்துகொள்ளுங்கள்.">Understand costs and profit.</span>
+      </li>
+
+      <li>
+        <b data-en="Marketing:" data-ta="சந்தைப்படுத்தல்:">Marketing:</b>
+        <span data-en="Promote your products using WhatsApp." data-ta="WhatsApp மூலம் உங்கள் தயாரிப்புகளை விளம்பரப்படுத்துங்கள்.">Promote your products using WhatsApp.</span>
+      </li>
+
+      <li>
+        <b data-en="Packaging:" data-ta="பேக்கேஜிங்:">Packaging:</b>
+        <span data-en="Present your products attractively." data-ta="உங்கள் தயாரிப்புகளை அழகாக வழங்குங்கள்.">Present your products attractively.</span>
+      </li>
+
+      <li>
+        <b data-en="Customer Service:" data-ta="வாடிக்கையாளர் சேவை:">Customer Service:</b>
+        <span data-en="Build trust with customers." data-ta="வாடிக்கையாளர்களின் நம்பிக்கையைப் பெறுங்கள்.">Build trust with customers.</span>
+      </li>
+    </ul>
+
+  </section>
+
+</main>
+
+
+<footer>
+  <span data-en="WomenRise | A part of Workforce Connect 💗"
+    data-ta="WomenRise | Workforce Connect-இன் ஒரு பகுதி 💗">
     WomenRise | A part of Workforce Connect 💗
-    <br>
-    Helping women turn skills into opportunities.
-  </footer>
+  </span>
 
-  <!-- CONNECT JAVASCRIPT -->
-  <script src="women.js"></script>
+  <br>
+
+  <span data-en="Helping women turn skills into opportunities."
+    data-ta="பெண்கள் தங்கள் திறமைகளை வாய்ப்புகளாக மாற்ற உதவுகிறோம்.">
+    Helping women turn skills into opportunities.
+  </span>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="women.js"></script>
 
 </body>
 </html>
