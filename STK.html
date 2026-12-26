@@ -10,6 +10,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="supabase-config.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 
 <body>
@@ -95,6 +96,33 @@
         </div>
 
       </div>
+
+<div class="qr-registration">
+
+  <div class="qr-content">
+    <span class="eyebrow">SIMPLE. ACCESSIBLE. CONNECTED.</span>
+
+    <h2>Register through WhatsApp</h2>
+
+    <p>
+      Scan the QR code, choose your preferred language
+      and start your worker registration.
+    </p>
+
+    <a id="whatsappRegisterButton"
+       href="#"
+       class="primary-button"
+       target="_blank">
+       Register on WhatsApp →
+    </a>
+  </div>
+
+  <div class="qr-display">
+    <div id="whatsappQR"></div>
+    <span>SCAN TO GET STARTED</span>
+  </div>
+
+</div>
 
       <p class="welcome-footnote">
         BUILT FOR LOCAL COMMUNITIES · DESIGNED FOR EVERYONE

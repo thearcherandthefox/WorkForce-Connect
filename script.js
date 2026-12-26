@@ -1606,3 +1606,35 @@ document.getElementById("contentPanel")
 // ===================================
 
 setLanguage(language);
+
+const WHATSAPP_NUMBER = "917200348120";
+
+const message = encodeURIComponent(
+  "Hello! I want to register as a worker on Workforce Connect. I would like to register in my preferred language."
+);
+
+const whatsappLink =
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const registerButton = document.getElementById(
+    "whatsappRegisterButton"
+  );
+
+  const qrContainer = document.getElementById("whatsappQR");
+
+  if (registerButton) {
+    registerButton.href = whatsappLink;
+  }
+
+  if (qrContainer && typeof QRCode !== "undefined") {
+    new QRCode(qrContainer, {
+      text: whatsappLink,
+      width: 180,
+      height: 180,
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  }
+
+});
