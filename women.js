@@ -44,7 +44,15 @@ const translations = {
     handmade: "Handmade Products",
     beautyCategory: "Beauty Services",
     teachingCategory: "Teaching",
-    other: "Other Services"
+    other: "Other Services",
+
+careerTitle: "Explore Career Opportunities",
+jobLoading: "Loading job opportunities...",
+jobEmpty: "No job opportunities available yet.",
+jobError: "Could not load jobs. Please try again.",
+apply: "Apply Now",
+experience: "Experience",
+salary: "Salary",
   },
 
   ta: {
@@ -83,7 +91,15 @@ const translations = {
     handmade: "கைவினைப் பொருட்கள்",
     beautyCategory: "அழகுப் பராமரிப்பு சேவைகள்",
     teachingCategory: "கற்பித்தல்",
-    other: "மற்ற சேவைகள்"
+    other: "மற்ற சேவைகள்",
+
+careerTitle: "வேலை வாய்ப்புகளைக் கண்டறியுங்கள்",
+jobLoading: "வேலை வாய்ப்புகள் ஏற்றப்படுகின்றன...",
+jobEmpty: "தற்போது வேலை வாய்ப்புகள் இல்லை.",
+jobError: "வேலை வாய்ப்புகளை ஏற்ற முடியவில்லை.",
+apply: "இப்போதே விண்ணப்பிக்கவும்",
+experience: "அனுபவம்",
+salary: "சம்பளம்",
   }
 };
 
@@ -153,6 +169,52 @@ function applyWomenLanguage() {
 
   // Refresh dynamic business directory in the selected language
   renderBusinesses();
+  
+async function renderWomenJobs() {
+  const jobList = document.getElementById("womenJobs");
+
+  if (!jobList) return;
+
+  jobList.innerHTML = `<p>${t("jobLoading")}</p>`;
+
+  const jobs = await getWomenJobs();
+
+  if (jobs === null) {
+    jobList.innerHTML = `<p>${t("jobError")}</p>`;
+    return;
+  }
+
+  if (jobs.length === 0) {
+    jobList.innerHTML = `<p>${t("jobEmpty")}</p>`;
+    return;
+  }
+
+  jobList.innerHTML = jobs.map(job => {
+    const message = womenLanguage === "ta"
+      ? `வணக்கம்! WomenRise-இல் ${job.title} வேலை வாய்ப்பைப் பார்த்தேன். விண்ணப்பிக்க விரும்புகிறேன்.`
+      : `Hello! I found the ${job.title} job at ${job.company} on WomenRise. I would like to apply.`;
+
+    return `
+      <div class="card business-card">
+        <h3>${escapeHTML(job.title)}</h3>
+
+        <p><b>Company:</b> ${escapeHTML(job.company)}</p>
+        <p><b>Location:</b> ${escapeHTML(job.place)}</p>
+        <p><b>Skill:</b> ${escapeHTML(job.skill)}</p>
+        <p><b>Pay:</b> ${escapeHTML(job.pay)}</p>
+        <p><b>Experience:</b> ${escapeHTML(job.required_experience)}</p>
+        <p><b>Availability:</b> ${escapeHTML(job.availability)}</p>
+        <p>${escapeHTML(job.details)}</p>
+
+        <a href="${whatsappLink(job.phone, message)}"
+           target="_blank" rel="noopener">
+          <button type="button">${t("apply")}</button>
+        </a>
+      </div>
+    `;
+  }).join("");
+}
+
 }
 
 
@@ -269,7 +331,74 @@ async function getBusinesses() {
   }
 }
 
+// =====================================
+// GET JOBS FROM WORKFORCE CONNECT
+// =====================================
 
+async function getWomenJobs() {
+  if (!womenDB) return null;
+
+  try {
+    const { data, error } = await womenDB
+      .from("jobs")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      console.error("WomenRise job loading error:", error);
+      return null;
+    }
+
+    return data || [];
+
+  } catch (error) {
+    console.error("Could not fetch jobs:", error);
+    return null;
+  }
+}
+
+
+// =====================================
+// DISPLAY CAREER OPPORTUNITIES
+// =====================================
+
+async function renderWomenJobs() {
+  const jobList = document.getElementById("womenJobs");
+
+  if (!jobList) return;
+
+  jobList.innerHTML = `<p>${t("jobLoading")}</p>`;
+
+  const jobs = await getWomenJobs();
+
+  if (jobs === null) {
+    jobList.innerHTML = `<p>${t("jobError")}</p>`;
+    return;
+  }
+
+  if (jobs.length === 0) {
+    jobList.innerHTML = `<p>${t("jobEmpty")}</p>`;
+    return;
+  }
+
+  jobList.innerHTML = jobs.map(job => `
+    <div class="card business-card">
+
+      <h3>${escapeHTML(job.title || job.job_title || "Job Opportunity")}</h3>
+
+      <p><b>${t("location")}:</b>
+        ${escapeHTML(job.location || job.place || "Not specified")}
+      </p>
+
+      <p><b>${t("experience")}:</b>
+        ${escapeHTML(job.required_experience ?? job.experience ?? "Not specified")}
+      </p>
+
+      <p>${escapeHTML(job.description || "")}</p>
+
+    </div>
+  `).join("");
+}
 // =====================================
 // REGISTER A BUSINESS
 // =====================================

@@ -183,6 +183,42 @@
       letter-spacing: 10px;
     }
 
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+
+.hero-btn {
+  display: inline-block;
+  padding: 14px 25px;
+  background: var(--rose-dark);
+  color: white;
+  text-decoration: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 750;
+  transition: .2s;
+}
+
+.hero-btn:hover {
+  background: var(--rose-deep);
+  transform: translateY(-3px);
+}
+
+.secondary-hero {
+  background: white;
+  color: var(--rose-dark);
+  border: 1px solid var(--rose);
+}
+
+.secondary-hero:hover {
+  background: var(--pink);
+  color: var(--rose-deep);
+}
+
     /* MAIN */
 
     .container {
@@ -622,32 +658,67 @@
 
 <!-- HERO -->
 
+
+<!-- HERO -->
+
+<!-- HERO -->
 <section class="hero">
   <div class="hero-inner">
 
     <span class="hero-label"
-      data-en="A SPACE TO DREAM. A PLACE TO GROW."
-      data-ta="கனவு காண ஒரு இடம். வளர ஒரு வாய்ப்பு.">
-      A SPACE TO DREAM. A PLACE TO GROW.
+      data-en="WOMENRISE | DREAM · BUILD · GROW"
+      data-ta="வுமன்ரைஸ் | கனவு · உருவாக்கு · வளர்ச்சி">
+      WOMENRISE | DREAM · BUILD · GROW
     </span>
 
     <h1
-      data-en="Her dreams. Her ideas. Her success."
-      data-ta="அவளது கனவுகள். அவளது யோசனைகள். அவளது வெற்றி.">
-      Her dreams. Her ideas. Her success.
+      data-en="Her Career. Her Business. Her Future."
+      data-ta="அவளது வேலை. அவளது தொழில். அவளது எதிர்காலம்.">
+      Her Career. Her Business. Her Future.
     </h1>
 
     <p
-      data-en="Every woman has a talent worth sharing. Discover opportunities, build connections, grow your business and create your own future."
-      data-ta="ஒவ்வொரு பெண்ணிடமும் பகிர்ந்து கொள்ள வேண்டிய திறமை உள்ளது. வாய்ப்புகளைக் கண்டறியுங்கள், தொடர்புகளை உருவாக்குங்கள், உங்கள் தொழிலை வளர்த்துக் கொள்ளுங்கள்.">
-      Every woman has a talent worth sharing. Discover opportunities,
-      build connections, grow your business and create your own future.
+      data-en="Whether you dream of finding a job or building your own business, WomenRise helps you take the next step towards an independent future."
+      data-ta="வேலை தேட வேண்டும் என்ற கனவாக இருந்தாலும், சொந்தத் தொழில் தொடங்க வேண்டும் என்ற ஆசையாக இருந்தாலும், சுதந்திரமான எதிர்காலத்தை நோக்கி அடுத்த படி எடுக்க WomenRise உதவுகிறது.">
+      Whether you dream of finding a job or building
+      your own business, WomenRise helps you take
+      the next step towards an independent future.
     </p>
 
-    <div class="hero-decoration">✦ ♡ ✦</div>
+    <div class="hero-buttons">
+      <a href="#career" class="hero-btn"
+        data-en="Explore Careers →"
+        data-ta="வேலை வாய்ப்புகளைக் காணுங்கள் →">
+        Explore Careers →
+      </a>
+
+      <a href="#business" class="hero-btn secondary-hero"
+        data-en="Grow Your Business →"
+        data-ta="உங்கள் தொழிலை வளர்க்கவும் →">
+        Grow Your Business →
+      </a>
+    </div>
+
   </div>
 </section>
 
+<!-- CAREER OPPORTUNITIES -->
+<section class="card career-section" id="career">
+
+  <span class="eyebrow">YOUR NEXT CHAPTER</span>
+
+  <h2>Explore Career Opportunities</h2>
+
+  <p>
+    Discover job opportunities that match your skills,
+    experience and interests.
+  </p>
+
+  <div id="womenJobs">
+    <p>Loading opportunities...</p>
+  </div>
+
+</section>
 
 <main class="container">
 
