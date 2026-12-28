@@ -1370,3 +1370,144 @@ body,
 }
 
 
+/* DARK MODE - ADDITIONAL CORRECTIONS */
+
+body.dark-mode {
+    --ink: #f1f5f9;
+    --muted: #cbd5e1;
+    --line: #334155;
+    --surface: #1e293b;
+    --background: #0f172a;
+    --pale: #263b50;
+}
+
+/* Brand and header */
+.dark-mode .brand-light {
+    color: #98c1d9;
+}
+
+.dark-mode .theme-toggle {
+    background: #334155;
+    color: #ffffff;
+}
+
+/* Dashboard heading */
+.dark-mode .dashboard-heading {
+    background: transparent;
+}
+
+.dark-mode .dashboard-symbol {
+    color: #98c1d9;
+}
+
+/* Job listings and worker profiles */
+.dark-mode .job-card,
+.dark-mode .profile-card,
+.dark-mode .simple-item,
+.dark-mode .empty-state {
+    background: #1e293b;
+    color: #f1f5f9;
+    border-color: #475569;
+}
+
+/* Secondary buttons */
+.dark-mode .back-button,
+.dark-mode .secondary-button {
+    background: #334155;
+    color: #f1f5f9;
+    border-color: #475569;
+}
+
+.dark-mode .back-button:hover,
+.dark-mode .secondary-button:hover {
+    background: #475569;
+}
+
+/* Form fields */
+.dark-mode .field input,
+.dark-mode .field select,
+.dark-mode .field textarea {
+    background: #0f172a;
+    color: #f1f5f9;
+    border-color: #475569;
+}
+
+.dark-mode .field input:focus,
+.dark-mode .field select:focus,
+.dark-mode .field textarea:focus {
+    background: #1e293b;
+    border-color: #98c1d9;
+}
+
+/* Tags */
+.dark-mode .tag {
+    background: #263b50;
+    color: #93c5fd;
+}
+
+/* Success messages */
+.dark-mode .success-note {
+    background: #163b35;
+    color: #86efac;
+    border-color: #286444;
+}
+
+/* Notifications */
+.dark-mode .toast {
+    background: #334155;
+    color: #ffffff;
+}
+
+.dark-mode .small-button:hover {
+    background: #475569;
+    color: #ffffff;
+}
+
+/* WomenRise corrections */
+.dark-mode .womenrise-feature {
+    border-color: #51365e;
+}
+
+.dark-mode .womenrise-visual,
+.dark-mode .womenrise-content h2 {
+    color: #f5d0fe;
+}
+
+.dark-mode .womenrise-tag {
+    background: #51365e;
+    color: #f5d0fe;
+}
+
+.dark-mode .womenrise-content p {
+    color: #e2d4e8;
+}
+
+.dark-mode .womenrise-highlights span {
+    border-color: #70517e;
+}
+
+/* WhatsApp registration */
+.dark-mode .qr-display {
+    background: #334155;
+}
+
+.dark-mode .qr-display span {
+    color: #cbd5e1;
+}
+
+.dark-mode .qr-content h2 {
+    color: #f8fafc;
+}
+
+.dark-mode .qr-content p {
+    color: #cbd5e1;
+}
+
+/* Mobile theme toggle */
+@media (max-width: 600px) {
+    .theme-toggle {
+        padding: 7px 9px;
+        font-size: 16px;
+    }
+}
+
