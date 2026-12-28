@@ -1220,130 +1220,230 @@ async function renderWorkers() {
 
     // DISPLAY WORKERS
 
-    const workerList = area.querySelector("#rankedWorkerList");
+// DISPLAY WORKERS - REDESIGNED
 
-    workerList.innerHTML = `
+const workerList = area.querySelector("#rankedWorkerList");
 
-      <div class="profile-list">
+workerList.innerHTML = `
+  <div class="profile-list">
 
-        ${rankedWorkers.map((worker, index) => {
-          const result = worker.result;
+    ${rankedWorkers.map((worker, index) => {
 
-          return `
+      const result = worker.result;
+      const tamil = language === "ta";
 
-            <article class="profile-card">
+      const score = Math.max(0,
+        Math.min(100, Number(result.total) || 0)
+      );
 
-              <div style="width:100%">
+      const level =
+        score >= 80 ? "high" :
+        score >= 50 ? "medium" : "low";
 
-                <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      const criteria = [
+        {
+          label: t("skillMatch"),
+          value: result.skills,
+          max: 40,
+          color: "mint"
+        },
+        {
+          label: t("experienceMatch"),
+          value: result.experience,
+          max: 25,
+          color: "blue"
+        },
+        {
+          label: t("availabilityMatch"),
+          value: result.availability,
+          max: 15,
+          color: "purple"
+        },
+        {
+          label: t("locationMatch"),
+          value: result.location,
+          max: 15,
+          color: "amber"
+        },
+        {
+          label: t("profileMatch"),
+          value: result.profile,
+          max: 5,
+          color: "pink"
+        }
+      ];
 
-                  <div>
+      const missing = criteria
+        .filter(item => item.value.score < item.max)
+        .map(item => item.label);
 
-                    <h3>
-                      ${index + 1}. ${escapeHtml(worker.name)}
-                    </h3>
+      const feedbackTitle =
+        score >= 80
+          ? (tamil ? "சிறந்த பொருத்தம்" : "High compatibility")
+          : score >= 50
+            ? (tamil ? "மிதமான பொருத்தம்" : "Moderate compatibility")
+            : (tamil ? "குறைந்த பொருத்தம்" : "Low compatibility");
 
-                    <p>
-                      ${escapeHtml(worker.skill)}
-                      ·
-                      ${escapeHtml(worker.place)}
-                    </p>
+      const feedback = missing.length === 0
+        ? (tamil
+            ? "அனைத்து மதிப்பீட்டு அளவுகோல்களும் பொருந்துகின்றன."
+            : "This candidate matches all five scoring criteria.")
+        : (tamil
+            ? "சரிபார்க்க வேண்டியவை: "
+            : "Review these criteria: ")
+          + missing.join(", ");
 
-                    <span class="tag">
-                      ${escapeHtml(worker.experience)}
+      return `
+
+        <article class="profile-card ranking-card">
+
+          <div class="ranking-inner">
+
+            <div class="ranking-header">
+
+              <div class="ranking-person">
+
+                <h3>
+                  ${index + 1}. ${escapeHtml(worker.name)}
+                </h3>
+
+                <p>
+                  ${escapeHtml(worker.skill)}
+                  ·
+                  ${escapeHtml(worker.place)}
+                </p>
+
+                <div class="ranking-tags">
+
+                  <span class="tag ranking-experience">
+                    ${escapeHtml(worker.experience)}
+                  </span>
+
+                  ${index === 0 && score >= 80 ? `
+                    <span class="tag ranking-best">
+                      ⭐ ${t("bestMatch")}
                     </span>
-
-                    ${index === 0 ? `
-                      <span class="tag">
-                        ⭐ ${t("bestMatch")}
-                      </span>
-                    ` : ""}
-
-                  </div>
-
-                  <div style="text-align:right">
-
-                    <strong style="font-size:25px;color:#176b87">
-                      ${result.total}/100
-                    </strong>
-
-                    <p>${t("score")}</p>
-
-                  </div>
-
-                </div>
-
-
-                <div style="margin-top:16px;line-height:1.9;font-size:14px">
-
-                  <div>
-                    ✓ ${t("skillMatch")}:
-                    ${result.skills.status}
-                    (+${result.skills.score}/40)
-                  </div>
-
-                  <div>
-                    ✓ ${t("experienceMatch")}:
-                    ${result.experience.status}
-                    (+${result.experience.score}/25)
-                  </div>
-
-                  <div>
-                    ✓ ${t("availabilityMatch")}:
-                    ${result.availability.status}
-                    (+${result.availability.score}/15)
-                  </div>
-
-                  <div>
-                    ✓ ${t("locationMatch")}:
-                    ${result.location.status}
-                    (+${result.location.score}/15)
-                  </div>
-
-                  <div>
-                    ✓ ${t("profileMatch")}:
-                    ${result.profile.status}
-                    (+${result.profile.score}/5)
-                  </div>
-
-                </div>
-
-
-                <div style="background:#e8eef0;height:8px;border-radius:10px;margin-top:14px;overflow:hidden">
-
-                  <div style="
-                    width:${result.total}%;
-                    height:100%;
-                    background:#176b87;
-                    border-radius:10px;
-                  "></div>
-
-                </div>
-
-
-                <div class="form-actions">
-
-                  <button
-                    class="small-button"
-                    type="button"
-                    data-contact="${escapeHtml(worker.phone || "")}"
-                  >
-                    ${t("contact")}
-                  </button>
+                  ` : ""}
 
                 </div>
 
               </div>
 
-            </article>
+              <div class="ranking-score ${level}">
 
-          `;
-        }).join("")}
+                <div class="score-ring"
+                  style="--score:${score}%">
 
-      </div>
+                  <div class="score-ring-inner">
+                    <strong>${score}%</strong>
+                  </div>
 
-    `;
+                </div>
 
+                <span>${t("score")}</span>
+
+              </div>
+
+            </div>
+
+            <div class="ranking-divider"></div>
+
+            <div class="ranking-label">
+              ${tamil
+                ? "பொருத்த மதிப்பீடு"
+                : "MATCH BREAKDOWN"}
+            </div>
+
+            <div class="ranking-breakdown">
+
+              ${criteria.map(item => {
+
+                const points = Math.max(0,
+                  Math.min(item.max,
+                    Number(item.value.score) || 0)
+                );
+
+                const percentage =
+                  points / item.max * 100;
+
+                const symbol =
+                  points === item.max ? "✓" :
+                  points > 0 ? "◐" : "✕";
+
+                return `
+
+                  <div class="ranking-criterion ${item.color}">
+
+                    <div class="ranking-criterion-head">
+
+                      <span>
+                        <span class="criterion-symbol">
+                          ${symbol}
+                        </span>
+                        ${item.label}
+                      </span>
+
+                      <strong>
+                        ${points}/${item.max}
+                      </strong>
+
+                    </div>
+
+                    <div class="ranking-track">
+
+                      <div class="ranking-fill"
+                        style="width:${percentage}%">
+                      </div>
+
+                    </div>
+
+                    <small class="ranking-status">
+                      ${item.value.status}
+                    </small>
+
+                  </div>
+
+                `;
+              }).join("")}
+
+            </div>
+
+            <div class="ranking-feedback ${level}">
+
+              <strong>${feedbackTitle}</strong>
+
+              <p>${escapeHtml(feedback)}</p>
+
+            </div>
+
+            <p class="ranking-disclaimer">
+              ${tamil
+                ? "பணியமர்த்துவதற்கு முன் திறன்களையும் விவரங்களையும் உறுதிப்படுத்துங்கள்."
+                : "Verify skills and details before making a hiring decision."}
+            </p>
+
+            <div class="form-actions">
+
+              <button
+                class="small-button ranking-contact"
+                type="button"
+                data-contact="${escapeHtml(worker.phone || "")}"
+              >
+                ${t("contact")}
+              </button>
+
+            </div>
+
+          </div>
+
+        </article>
+
+      `;
+
+    }).join("")}
+
+  </div>
+`;
 
     // WHATSAPP CONTACT BUTTONS
 
