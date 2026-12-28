@@ -771,6 +771,363 @@ body.dark-mode {
     color: #f5d0e2;
 }
 
+    
+/* =========================================
+   WOMENRISE - VIBRANT DARK MODE
+   ========================================= */
+
+body.dark-mode {
+    --rose: #F9A8D4;
+    --rose-dark: #F9A8D4;
+    --rose-deep: #FBCFE8;
+    --pink: #49263E;
+    --pink-light: #35243E;
+    --cream: #101014;
+    --white: #1c1c22;
+    --ink: #f5f5f5;
+    --muted: #d4d4d8;
+    --line: #75415E;
+
+    background: #101014;
+    color: #f5f5f5;
+    color-scheme: dark;
+}
+
+/* HEADER */
+
+.dark-mode header {
+    background: #17171c;
+    border-color: #35353d;
+}
+
+.dark-mode .language-button,
+.dark-mode .theme-toggle {
+    background: #49263E;
+    color: #F9A8D4;
+    border: 1px solid #965779;
+}
+
+.dark-mode .language-button:hover,
+.dark-mode .theme-toggle:hover {
+    background: #693954;
+}
+
+/* HERO SECTION */
+
+.dark-mode .hero {
+    background: linear-gradient(
+        115deg,
+        #49263E,
+        #281B25 55%,
+        #49366B
+    );
+}
+
+.dark-mode .hero::before,
+.dark-mode .hero::after {
+    background: rgba(249,168,212,.07);
+}
+
+.dark-mode .hero-label {
+    background: #693954;
+    color: #FBCFE8;
+    border-color: #965779;
+}
+
+.dark-mode .hero h1 {
+    color: #FBCFE8;
+}
+
+.dark-mode .hero p {
+    color: #f0e1eb;
+}
+
+.dark-mode .hero-btn {
+    background: #F9A8D4;
+    color: #21151E;
+}
+
+.dark-mode .hero-btn:hover {
+    background: #FBCFE8;
+    box-shadow: 0 0 20px #F9A8D455;
+}
+
+.dark-mode .secondary-hero {
+    background: transparent;
+    color: #F9A8D4;
+    border-color: #F9A8D4;
+}
+
+.dark-mode .secondary-hero:hover {
+    background: #693954;
+    color: #ffffff;
+}
+
+/* =========================================
+   INDIVIDUAL FEATURE CARD COLOURS
+   ========================================= */
+
+/* Join a Business - Rose */
+
+.dark-mode .grid > .feature:nth-child(1) {
+    --accent: #F9A8D4;
+    background: #49263E;
+}
+
+/* Find a Partner - Emerald teal */
+
+.dark-mode .grid > .feature:nth-child(2) {
+    --accent: #5EEAD4;
+    background: #20534B;
+}
+
+/* Seek Support - Lavender */
+
+.dark-mode .grid > .feature:nth-child(3) {
+    --accent: #C4B5FD;
+    background: #49366B;
+}
+
+/* Find Customers - Golden amber */
+
+.dark-mode .grid > .feature:nth-child(4) {
+    --accent: #FCD34D;
+    background: #59451E;
+}
+
+/* Feature card styling */
+
+.dark-mode .feature {
+    --accent: #F9A8D4;
+
+    border: 1px solid var(--accent);
+    box-shadow: none;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        filter 0.3s ease;
+}
+
+.dark-mode .feature h3 {
+    color: var(--accent);
+}
+
+.dark-mode .feature p {
+    color: #e4e4e7;
+}
+
+.dark-mode .feature-icon {
+    background: color-mix(
+        in srgb, var(--accent) 15%, transparent
+    );
+}
+
+/* Individual coloured hover glow */
+
+.dark-mode .feature:hover {
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 0 22px color-mix(
+            in srgb, var(--accent) 40%, transparent
+        ),
+        0 10px 35px color-mix(
+            in srgb, var(--accent) 20%, transparent
+        );
+
+    border-color: var(--accent);
+    filter: brightness(1.12);
+}
+
+/* =========================================
+   GENERAL CONTENT CARDS
+   ========================================= */
+
+.dark-mode .card {
+    background: #211b25;
+    border-color: #75415E;
+    box-shadow: none;
+}
+
+.dark-mode .section-title {
+    color: #F9A8D4;
+}
+
+.dark-mode .section-description,
+.dark-mode .card-intro {
+    color: #d4d4d8;
+}
+
+/* Career opportunities - Sapphire blue */
+
+.dark-mode .career-section {
+    background: #20364B;
+    border-color: #7DD3FC;
+}
+
+.dark-mode .career-section h2,
+.dark-mode .career-section .eyebrow {
+    color: #7DD3FC;
+}
+
+/* Business idea generator - Lavender */
+
+.dark-mode .idea-card {
+    background: #30223F;
+    border-color: #C4B5FD;
+}
+
+.dark-mode .idea-card .section-title,
+.dark-mode .idea-card .section-label {
+    color: #C4B5FD;
+}
+
+.dark-mode #idea {
+    background: #49366B;
+    color: #E9D5FF;
+}
+
+/* Business registration - Rose */
+
+.dark-mode .register-card {
+    background: #35243E;
+    border-color: #F9A8D4;
+}
+
+.dark-mode .register-note {
+    background: #49263E;
+    color: #FBCFE8;
+}
+
+/* Grow Together - Emerald teal */
+
+.dark-mode .grow-card {
+    background: #20534B;
+    border-color: #5EEAD4;
+}
+
+.dark-mode .grow-card .section-title {
+    color: #5EEAD4;
+}
+
+.dark-mode .grow-card p {
+    color: #d4d4d8;
+}
+
+.dark-mode .grow-icon {
+    background: #327565;
+}
+
+/* =========================================
+   BUSINESS DIRECTORY
+   ========================================= */
+
+.dark-mode .business-card {
+    background: #49263E;
+    border-color: #965779;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.dark-mode .business-card h3 {
+    color: #F9A8D4;
+}
+
+.dark-mode .business-card p {
+    color: #e4e4e7;
+}
+
+.dark-mode .business-card:hover {
+    transform: translateY(-4px);
+    border-color: #F9A8D4;
+    box-shadow: 0 0 22px #F9A8D44D;
+}
+
+/* =========================================
+   FORMS AND BUTTONS
+   ========================================= */
+
+.dark-mode input,
+.dark-mode select,
+.dark-mode textarea {
+    background: #17171c;
+    color: #f5f5f5;
+    border-color: #75415E;
+}
+
+.dark-mode input:focus,
+.dark-mode select:focus,
+.dark-mode textarea:focus {
+    background: #211b25;
+    border-color: #F9A8D4;
+    outline: 3px solid #F9A8D422;
+}
+
+.dark-mode input::placeholder,
+.dark-mode textarea::placeholder {
+    color: #b4a5af;
+}
+
+.dark-mode button,
+.dark-mode #submitBusiness {
+    background: #F9A8D4;
+    color: #21151E;
+}
+
+.dark-mode button:hover,
+.dark-mode #submitBusiness:hover {
+    background: #FBCFE8;
+    box-shadow: 0 0 15px #F9A8D444;
+}
+
+.dark-mode .secondary {
+    background: #693954;
+    color: #FBCFE8;
+}
+
+.dark-mode .secondary:hover {
+    background: #965779;
+    color: #ffffff;
+}
+
+.dark-mode #message {
+    color: #86efac;
+}
+
+/* Learning tips */
+
+.dark-mode .tips li {
+    background: #30223F;
+    color: #e4e4e7;
+}
+
+.dark-mode .tips b {
+    color: #C4B5FD;
+}
+
+/* FOOTER */
+
+.dark-mode footer {
+    background: #17171c;
+    color: #F9A8D4;
+    border-top: 1px solid #35353d;
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .dark-mode .feature,
+    .dark-mode .business-card,
+    .dark-mode .hero-btn,
+    .dark-mode button {
+        transition: none;
+        transform: none !important;
+    }
+}
+
   </style>
 </head>
 
