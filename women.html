@@ -636,6 +636,141 @@
         transition-duration: .01ms !important;
       }
     }
+/* =====================================
+   WOMENRISE DARK MODE
+   ===================================== */
+
+body.dark-mode {
+    --cream: #1c151e;
+    --white: #302332;
+    --ink: #f8edf4;
+    --muted: #d4c0ce;
+    --line: #513b50;
+    --pink: #422b40;
+    --pink-light: #392638;
+    --rose: #e5a1bd;
+    --rose-dark: #efb4ce;
+    --rose-deep: #f5d0e2;
+
+    color-scheme: dark;
+}
+
+/* Header */
+.dark-mode header {
+    background: #261c29;
+    border-color: var(--line);
+}
+
+/* Hero section */
+.dark-mode .hero {
+    background: linear-gradient(
+        115deg, #392438, #261c29, #432d40
+    );
+}
+
+.dark-mode .hero::before,
+.dark-mode .hero::after {
+    background: rgba(255,255,255,.04);
+}
+
+.dark-mode .hero-label {
+    background: #493147;
+    color: #f5d0e2;
+}
+
+.dark-mode .hero p,
+.dark-mode .grow-card p {
+    color: var(--muted);
+}
+
+/* Cards */
+.dark-mode .feature,
+.dark-mode .card,
+.dark-mode .business-card {
+    background: #302332;
+    border-color: var(--line);
+}
+
+.dark-mode .idea-card,
+.dark-mode .grow-card {
+    background: linear-gradient(
+        125deg, #302332, #422b40
+    );
+}
+
+.dark-mode .grow-icon {
+    background: #51364d;
+}
+
+/* Forms */
+.dark-mode input,
+.dark-mode textarea,
+.dark-mode select {
+    background: #211923;
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+.dark-mode input:focus,
+.dark-mode textarea:focus,
+.dark-mode select:focus {
+    background: #302332;
+    border-color: var(--rose);
+}
+
+/* Buttons */
+.dark-mode button,
+.dark-mode .hero-btn,
+.dark-mode #submitBusiness {
+    background: #963f65;
+    color: #ffffff;
+}
+
+.dark-mode button:hover,
+.dark-mode .hero-btn:hover {
+    background: #ad527a;
+}
+
+.dark-mode .secondary,
+.dark-mode .secondary-hero,
+.dark-mode .language-button {
+    background: #493147;
+    color: #f5d0e2;
+    border-color: var(--line);
+}
+
+.dark-mode .secondary:hover,
+.dark-mode .secondary-hero:hover,
+.dark-mode .language-button:hover {
+    background: #5a3c55;
+    color: #ffffff;
+}
+
+/* Theme toggle */
+.theme-toggle {
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 8px 12px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.dark-mode .theme-toggle {
+    background: #493147;
+}
+
+/* Success message */
+.dark-mode #message {
+    color: #86efac;
+}
+
+/* Footer */
+.dark-mode footer {
+    background: #261c29;
+    color: #f5d0e2;
+}
+
   </style>
 </head>
 
@@ -647,6 +782,13 @@
   <div class="header-actions">
     <button id="languageButton" class="language-button"
       type="button">தமிழ்</button>
+    
+<button id="themeToggle" class="theme-toggle"
+        type="button" aria-label="Switch colour theme"
+        aria-pressed="false">
+    🌙
+</button>
+
 
     <a href="STK.html"
       data-en="← Workforce Connect"
