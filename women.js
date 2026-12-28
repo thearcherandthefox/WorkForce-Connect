@@ -645,3 +645,122 @@ document.addEventListener("DOMContentLoaded", initializeWomenRise);
     });
 
 })();
+
+/* =========================================
+   WOMENRISE BUSINESS CALCULATOR
+   ========================================= */
+
+function initialiseBusinessCalculator() {
+
+    const costInput =
+        document.getElementById("productCost");
+
+    const priceInput =
+        document.getElementById("sellingPrice");
+
+    const salesInput =
+        document.getElementById("monthlySales");
+
+    if (!costInput || !priceInput || !salesInput) {
+        return;
+    }
+
+    const currency = new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: "INR",
+        maximumFractionDigits: 2
+    });
+
+    function displayResult(id, value, formatted) {
+
+        const element = document.getElementById(id);
+
+        element.textContent = formatted;
+
+        element.classList.toggle("loss", value < 0);
+    }
+
+    function calculateBusinessProfit() {
+
+        const inputs = [costInput, priceInput, salesInput];
+
+        if (inputs.some(input =>
+            input.value === "" || !input.validity.valid
+        )) {
+            [
+                "profitPerProduct",
+                "profitMargin",
+                "monthlyRevenue",
+                "monthlyProfit"
+            ].forEach(id => displayResult(id, 0, "—"));
+
+            return;
+        }
+
+        const cost = Number(costInput.value);
+        const price = Number(priceInput.value);
+        const sales = Number(salesInput.value);
+
+        const profitPerProduct = price - cost;
+
+        const profitMargin =
+            price > 0
+                ? (profitPerProduct / price) * 100
+                : null;
+
+        const monthlyRevenue = price * sales;
+
+        const monthlyProfit =
+            profitPerProduct * sales;
+
+        displayResult(
+            "profitPerProduct",
+            profitPerProduct,
+            currency.format(profitPerProduct)
+        );
+
+        displayResult(
+            "profitMargin",
+            profitMargin ?? 0,
+            profitMargin === null
+                ? "—"
+                : profitMargin.toFixed(1) + "%"
+        );
+
+        displayResult(
+            "monthlyRevenue",
+            monthlyRevenue,
+            currency.format(monthlyRevenue)
+        );
+
+        displayResult(
+            "monthlyProfit",
+            monthlyProfit,
+            currency.format(monthlyProfit)
+        );
+    }
+
+    costInput.addEventListener(
+        "input", calculateBusinessProfit
+    );
+
+    priceInput.addEventListener(
+        "input", calculateBusinessProfit
+    );
+
+    salesInput.addEventListener(
+        "input", calculateBusinessProfit
+    );
+
+    calculateBusinessProfit();
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener(
+        "DOMContentLoaded",
+        initialiseBusinessCalculator
+    );
+} else {
+    initialiseBusinessCalculator();
+}
+
