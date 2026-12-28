@@ -1128,6 +1128,161 @@ body.dark-mode {
     }
 }
 
+    
+/* =========================================
+   WOMENRISE BUSINESS CALCULATOR
+   ========================================= */
+
+.calculator-card {
+    background: linear-gradient(
+        135deg, #ffffff, #fff0f5
+    );
+    border-color: #e5b9ca;
+}
+
+.calculator-inputs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.calculator-results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.result-box {
+    padding: 22px;
+    border-radius: 13px;
+    background: #ffffff;
+    border: 1px solid #ead9e0;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.result-box span {
+    display: block;
+    font-size: 13px;
+    font-weight: 650;
+    color: #795a6a;
+    margin-bottom: 10px;
+}
+
+.result-box strong {
+    display: block;
+    font-size: clamp(20px, 3vw, 30px);
+    font-weight: 850;
+    color: #39815c;
+    overflow-wrap: anywhere;
+}
+
+.result-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 20px #c8799622;
+}
+
+.profit-highlight {
+    background: #e8f5ed;
+    border-color: #8bc5a4;
+}
+
+.calculator-note {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--muted);
+    margin-top: 20px;
+}
+
+/* DARK MODE */
+
+.dark-mode .calculator-card {
+    background: #203D35;
+    border-color: #6EE7B7;
+}
+
+.dark-mode .calculator-card .section-title,
+.dark-mode .calculator-card .section-label {
+    color: #6EE7B7;
+}
+
+.dark-mode .calculator-card input {
+    border-color: #397D65;
+}
+
+.dark-mode .calculator-card input:focus {
+    border-color: #6EE7B7;
+    outline: 3px solid #6EE7B722;
+}
+
+.dark-mode .result-box {
+    background: #20534B;
+    border-color: #397D65;
+}
+
+.dark-mode .result-box span {
+    color: #d4d4d8;
+}
+
+.dark-mode .result-box strong {
+    color: #6EE7B7;
+}
+
+.dark-mode .profit-highlight {
+    background: #28664F;
+    border-color: #6EE7B7;
+}
+
+.dark-mode .result-box:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        0 0 20px #6EE7B744,
+        0 8px 25px #6EE7B722;
+}
+
+/* LOSS INDICATOR */
+
+.result-box strong.loss {
+    color: #b91c1c;
+}
+
+.dark-mode .result-box strong.loss {
+    color: #FCA5A5;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+    .calculator-inputs {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .calculator-results {
+        gap: 10px;
+    }
+
+    .result-box {
+        padding: 15px;
+    }
+
+    .result-box span {
+        font-size: 12px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .result-box {
+        transition: none;
+        transform: none !important;
+    }
+}
+
   </style>
 </head>
 
