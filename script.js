@@ -1638,3 +1638,58 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 });
+
+// =========================
+// DARK MODE FUNCTIONALITY
+// =========================
+
+(function () {
+
+    const themeToggle =
+        document.getElementById("themeToggle");
+
+    if (!themeToggle) return;
+
+    function applyTheme(isDark) {
+
+        document.body.classList.toggle(
+            "dark-mode", isDark
+        );
+
+        themeToggle.textContent =
+            isDark ? "☀️" : "🌙";
+
+        themeToggle.setAttribute(
+            "aria-pressed", String(isDark)
+        );
+
+        localStorage.setItem(
+            "theme", isDark ? "dark" : "light"
+        );
+    }
+
+    // Restore previously selected theme
+    const savedTheme = localStorage.getItem("theme");
+
+    const prefersDark = window.matchMedia(
+        "(prefers-color-scheme: dark)"
+    ).matches;
+
+    applyTheme(
+        savedTheme
+            ? savedTheme === "dark"
+            : prefersDark
+    );
+
+    // Switch theme when button is clicked
+    themeToggle.addEventListener("click", function () {
+
+        const isDark = document.body.classList.contains(
+            "dark-mode"
+        );
+
+        applyTheme(!isDark);
+    });
+
+})();
+
