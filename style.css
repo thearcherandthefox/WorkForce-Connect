@@ -1511,3 +1511,238 @@ body.dark-mode {
     }
 }
 
+
+/* =========================================
+   VIBRANT DARK MODE - FINAL PALETTE
+   ========================================= */
+
+body.dark-mode {
+    --background: #101014;
+    --surface: #1c1c22;
+    --ink: #f5f5f5;
+    --muted: #b4b4bd;
+    --line: #35353d;
+
+    background: #101014;
+}
+
+/* Main background and header */
+
+.dark-mode .topbar {
+    background: #17171c;
+}
+
+.dark-mode .welcome-screen,
+.dark-mode .app-screen,
+.dark-mode .footer {
+    background: #101014;
+}
+
+/* =========================================
+   BRIGHTER SERVICE CARDS
+   ========================================= */
+
+/* Find a job - Emerald green */
+
+.dark-mode .worker-card {
+    --accent: #6EE7B7;
+    background: #20533F;
+}
+
+/* Find workers - Sapphire blue */
+
+.dark-mode .employer-card {
+    --accent: #7DD3FC;
+    background: #204B68;
+}
+
+/* Learn new skills - Amethyst purple */
+
+.dark-mode .training-card {
+    --accent: #C4B5FD;
+    background: #49366B;
+}
+
+/* Start a business - Golden amber */
+
+.dark-mode .women-card {
+    --accent: #FCD34D;
+    background: #59451E;
+}
+
+/* Matching card borders */
+
+.dark-mode .action-card {
+    --accent: #98c1d9;
+    border: 1px solid var(--accent);
+    color: #f5f5f5;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        filter 0.3s ease,
+        border-color 0.3s ease,
+        background-color 0.3s ease;
+}
+
+/* Preserve individual accent colours */
+
+.dark-mode .action-card.worker-card {
+    --accent: #6EE7B7;
+}
+
+.dark-mode .action-card.employer-card {
+    --accent: #7DD3FC;
+}
+
+.dark-mode .action-card.training-card {
+    --accent: #C4B5FD;
+}
+
+.dark-mode .action-card.women-card {
+    --accent: #FCD34D;
+}
+
+/* Bright headings, numbers and arrows */
+
+.dark-mode .action-card .action-title,
+.dark-mode .action-card .card-number,
+.dark-mode .action-card .card-arrow {
+    color: var(--accent);
+}
+
+/* Readable descriptions */
+
+.dark-mode .action-card .action-desc {
+    color: #e4e4e7;
+}
+
+/* Matching icon backgrounds */
+
+.dark-mode .action-card .action-icon {
+    background: color-mix(
+        in srgb, var(--accent) 15%, transparent
+    );
+}
+
+/* Decorative circle */
+
+.dark-mode .action-card::after {
+    background: color-mix(
+        in srgb, var(--accent) 12%, transparent
+    );
+}
+
+/* =========================================
+   COLOURED HOVER GLOW
+   ========================================= */
+
+.dark-mode .action-card:hover,
+.dark-mode .action-card:focus-visible {
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 0 22px color-mix(
+            in srgb, var(--accent) 40%, transparent
+        ),
+        0 10px 35px color-mix(
+            in srgb, var(--accent) 20%, transparent
+        );
+
+    border-color: var(--accent);
+    filter: brightness(1.12);
+}
+
+/* Animated arrow */
+
+.dark-mode .card-arrow {
+    transition: transform 0.3s ease;
+}
+
+.dark-mode .action-card:hover .card-arrow {
+    transform: translate(4px, -4px);
+}
+
+/* =========================================
+   WOMENRISE - VIBRANT ROSE PINK
+   ========================================= */
+
+.dark-mode .womenrise-feature {
+    background: #49263E;
+    border-color: #F9A8D4;
+
+    transition:
+        box-shadow 0.3s ease,
+        transform 0.3s ease,
+        background-color 0.3s ease;
+}
+
+.dark-mode .womenrise-content {
+    background: transparent;
+}
+
+.dark-mode .womenrise-visual {
+    background: #693954;
+    color: #F9A8D4;
+}
+
+.dark-mode .womenrise-big-symbol,
+.dark-mode .womenrise-visual span {
+    color: #F9A8D4;
+}
+
+.dark-mode .womenrise-content h2 {
+    color: #F9A8D4;
+}
+
+.dark-mode .womenrise-content h3 {
+    color: #ffffff;
+}
+
+.dark-mode .womenrise-content p {
+    color: #f0e1eb;
+}
+
+/* WomenRise labels and highlights */
+
+.dark-mode .womenrise-tag,
+.dark-mode .womenrise-highlights span {
+    background: #693954;
+    color: #FBCFE8;
+    border-color: #965779;
+}
+
+/* Explore WomenRise button */
+
+.dark-mode .womenrise-button {
+    background: #F9A8D4;
+    color: #21151E;
+}
+
+.dark-mode .womenrise-button:hover {
+    background: #FBCFE8;
+    box-shadow: 0 4px 20px #F9A8D455;
+}
+
+/* WomenRise pink hover glow */
+
+.dark-mode .womenrise-feature:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 0 22px rgba(249, 168, 212, 0.30),
+        0 10px 35px rgba(249, 168, 212, 0.15);
+}
+
+/* Accessibility - reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .dark-mode .action-card,
+    .dark-mode .womenrise-feature,
+    .dark-mode .card-arrow,
+    .dark-mode .action-card::after,
+    .dark-mode .womenrise-button {
+        transition: none;
+        transform: none !important;
+    }
+}
