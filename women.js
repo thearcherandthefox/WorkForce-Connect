@@ -593,3 +593,55 @@ function initializeWomenRise() {
 }
 
 document.addEventListener("DOMContentLoaded", initializeWomenRise);
+
+// =====================================
+// WOMENRISE DARK MODE
+// =====================================
+
+(function () {
+
+    const themeToggle =
+        document.getElementById("themeToggle");
+
+    if (!themeToggle) return;
+
+    function applyTheme(isDark) {
+
+        document.body.classList.toggle(
+            "dark-mode", isDark
+        );
+
+        themeToggle.textContent =
+            isDark ? "☀️" : "🌙";
+
+        themeToggle.setAttribute(
+            "aria-pressed", String(isDark)
+        );
+
+        localStorage.setItem(
+            "theme", isDark ? "dark" : "light"
+        );
+    }
+
+    const savedTheme = localStorage.getItem("theme");
+
+    const prefersDark = window.matchMedia(
+        "(prefers-color-scheme: dark)"
+    ).matches;
+
+    applyTheme(
+        savedTheme
+            ? savedTheme === "dark"
+            : prefersDark
+    );
+
+    themeToggle.addEventListener("click", function () {
+
+        const isDark = document.body.classList.contains(
+            "dark-mode"
+        );
+
+        applyTheme(!isDark);
+    });
+
+})();
