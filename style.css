@@ -1746,3 +1746,400 @@ body.dark-mode {
         transform: none !important;
     }
 }
+
+/* =========================================
+   EMPLOYER MATCHING CARD REDESIGN
+   ========================================= */
+
+.profile-card.ranking-card {
+
+    --rank-surface: #ffffff;
+    --rank-track: #e5e7eb;
+    --rank-border: #dbe4ea;
+    --rank-text: #172536;
+    --rank-muted: #64748b;
+
+    --mint: #15803d;
+    --blue: #0369a1;
+    --purple: #7c3aed;
+    --amber: #a16207;
+    --pink: #be185d;
+
+    --high: #15803d;
+    --medium: #a16207;
+    --low: #b91c1c;
+
+    background: var(--rank-surface);
+    border: 1px solid var(--rank-border);
+    border-radius: 20px;
+    padding: 25px;
+    color: var(--rank-text);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.ranking-inner {
+    width: 100%;
+    min-width: 0;
+}
+
+.ranking-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--blue);
+    box-shadow: 0 8px 25px #0369a115;
+}
+
+/* HEADER */
+
+.ranking-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.ranking-person {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.ranking-person h3 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--rank-text);
+}
+
+.ranking-person p {
+    margin-top: 8px;
+    color: var(--rank-muted);
+}
+
+.ranking-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.ranking-card .ranking-experience {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.ranking-card .ranking-best {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+/* CIRCULAR MATCH SCORE */
+
+.ranking-score.high,
+.ranking-feedback.high {
+    --score-color: var(--high);
+}
+
+.ranking-score.medium,
+.ranking-feedback.medium {
+    --score-color: var(--medium);
+}
+
+.ranking-score.low,
+.ranking-feedback.low {
+    --score-color: var(--low);
+}
+
+.ranking-score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.score-ring {
+    width: 100px;
+    height: 100px;
+    padding: 6px;
+    border-radius: 50%;
+
+    background: conic-gradient(
+        var(--score-color) var(--score),
+        var(--rank-track) 0
+    );
+
+    box-shadow: 0 0 15px
+        color-mix(in srgb,
+            var(--score-color) 15%,
+            transparent
+        );
+}
+
+.score-ring-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--rank-surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.score-ring-inner strong {
+    color: var(--score-color);
+    font-size: 25px;
+    font-weight: 850;
+}
+
+.ranking-score > span {
+    font-size: 12px;
+    color: var(--rank-muted);
+}
+
+/* MATCH BREAKDOWN */
+
+.ranking-divider {
+    height: 1px;
+    background: var(--rank-border);
+    margin: 22px 0;
+}
+
+.ranking-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--rank-muted);
+    margin-bottom: 18px;
+}
+
+.ranking-breakdown {
+    display: grid;
+    gap: 16px;
+}
+
+.ranking-criterion.mint {
+    --criterion: var(--mint);
+}
+
+.ranking-criterion.blue {
+    --criterion: var(--blue);
+}
+
+.ranking-criterion.purple {
+    --criterion: var(--purple);
+}
+
+.ranking-criterion.amber {
+    --criterion: var(--amber);
+}
+
+.ranking-criterion.pink {
+    --criterion: var(--pink);
+}
+
+.ranking-criterion-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 7px;
+    font-size: 14px;
+}
+
+.criterion-symbol {
+    display: inline-block;
+    width: 22px;
+    color: var(--criterion);
+    font-weight: 800;
+}
+
+.ranking-criterion-head strong {
+    color: var(--criterion);
+    font-weight: 750;
+}
+
+.ranking-track {
+    height: 7px;
+    background: var(--rank-track);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.ranking-fill {
+    height: 100%;
+    background: var(--criterion);
+    border-radius: 10px;
+    transition: width 0.4s ease;
+}
+
+.ranking-status {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+    color: var(--rank-muted);
+}
+
+/* COMPATIBILITY FEEDBACK */
+
+.ranking-feedback {
+    margin-top: 22px;
+    padding: 15px;
+    border-radius: 12px;
+
+    background: color-mix(
+        in srgb,
+        var(--score-color) 9%,
+        var(--rank-surface)
+    );
+
+    border: 1px solid color-mix(
+        in srgb,
+        var(--score-color) 40%,
+        transparent
+    );
+}
+
+.ranking-feedback strong {
+    color: var(--score-color);
+    font-size: 14px;
+}
+
+.ranking-feedback p {
+    color: var(--rank-text);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 5px;
+}
+
+.ranking-disclaimer {
+    color: var(--rank-muted);
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+/* CONTACT BUTTON */
+
+.ranking-card .ranking-contact {
+    background: #0369a1;
+    color: #ffffff;
+    border-radius: 10px;
+    padding: 14px 22px;
+    font-weight: 750;
+    transition:
+        background 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+.ranking-card .ranking-contact:hover {
+    background: #075985;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 18px #0369a144;
+}
+
+/* =========================================
+   VIBRANT DARK MODE
+   ========================================= */
+
+.dark-mode .profile-card.ranking-card {
+
+    --rank-surface: #1c1c22;
+    --rank-track: #35353d;
+    --rank-border: #41454f;
+    --rank-text: #f5f5f5;
+    --rank-muted: #b4b4bd;
+
+    --mint: #6EE7B7;
+    --blue: #7DD3FC;
+    --purple: #C4B5FD;
+    --amber: #FCD34D;
+    --pink: #F9A8D4;
+
+    --high: #6EE7B7;
+    --medium: #FCD34D;
+    --low: #FCA5A5;
+
+    background: var(--rank-surface);
+    border-color: var(--rank-border);
+}
+
+.dark-mode .ranking-card:hover {
+    border-color: #7DD3FC;
+
+    box-shadow:
+        0 0 22px #7DD3FC26,
+        0 10px 30px #7DD3FC15;
+}
+
+.dark-mode .ranking-card .ranking-experience {
+    background: #204B68;
+    color: #7DD3FC;
+}
+
+.dark-mode .ranking-card .ranking-best {
+    background: #20533F;
+    color: #6EE7B7;
+}
+
+.dark-mode .ranking-card .ranking-contact {
+    background: #7DD3FC;
+    color: #102536;
+}
+
+.dark-mode .ranking-card .ranking-contact:hover {
+    background: #BAE6FD;
+    box-shadow: 0 0 20px #7DD3FC55;
+}
+
+/* FIX RANKING DESCRIPTION CONTRAST */
+
+.dark-mode #workerProfiles > div > p {
+    color: #cbd5e1 !important;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .profile-card.ranking-card {
+        padding: 18px;
+    }
+
+    .ranking-person h3 {
+        font-size: 18px;
+    }
+
+    .score-ring {
+        width: 78px;
+        height: 78px;
+        padding: 5px;
+    }
+
+    .score-ring-inner strong {
+        font-size: 20px;
+    }
+
+    .ranking-header {
+        gap: 10px;
+    }
+
+    .ranking-card .ranking-contact {
+        width: 100%;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ranking-card,
+    .ranking-fill,
+    .ranking-contact {
+        transition: none;
+        transform: none !important;
+    }
+}
+
