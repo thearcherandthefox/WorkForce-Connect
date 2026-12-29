@@ -798,9 +798,27 @@ async function renderWorkerDashboard() {
                 <p style="margin-top:6px"><strong>${t("dashboardScore")}: ${job.match}/100</strong></p>
                 ${job.details ? `<p style="margin-top:6px">${escapeHtml(job.details)}</p>` : ""}
               </div>
-              <button class="small-button" type="button" data-dashboard-apply="${escapeHtml(job.id)}">
-                ${t("apply")}
-              </button>
+              <div class="contact-options">
+
+  <button
+    class="contact-button whatsapp-button"
+    type="button"
+    data-dashboard-apply="${escapeHtml(job.id)}"
+    data-method="whatsapp"
+  >
+    💬 WhatsApp
+  </button>
+
+  <button
+    class="contact-button sms-button"
+    type="button"
+    data-dashboard-apply="${escapeHtml(job.id)}"
+    data-method="sms"
+  >
+    ✉️ SMS
+  </button>
+
+</div>
             </article>
           `).join("")}
         </div>
