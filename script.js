@@ -1612,13 +1612,27 @@ async function showJobs() {
 
             </div>
 
-            <button
-              class="small-button"
-              type="button"
-              data-apply="${escapeHtml(job.id)}"
-            >
-              ${t("apply")}
-            </button>
+           <div class="contact-options">
+
+  <button
+    class="contact-button whatsapp-button"
+    type="button"
+    data-apply="${escapeHtml(job.id)}"
+    data-method="whatsapp"
+  >
+    💬 WhatsApp
+  </button>
+
+  <button
+    class="contact-button sms-button"
+    type="button"
+    data-apply="${escapeHtml(job.id)}"
+    data-method="sms"
+  >
+    ✉️ SMS
+  </button>
+
+</div>
 
           </article>
 
