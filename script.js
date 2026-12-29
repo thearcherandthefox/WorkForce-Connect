@@ -1467,13 +1467,27 @@ workerList.innerHTML = `
 
             <div class="form-actions">
 
-              <button
-                class="small-button ranking-contact"
-                type="button"
-                data-contact="${escapeHtml(worker.phone || "")}"
-              >
-                ${t("contact")}
-              </button>
+              <div class="contact-options">
+
+  <button
+    class="contact-button whatsapp-button"
+    type="button"
+    data-contact="${escapeHtml(worker.phone || "")}"
+    data-method="whatsapp"
+  >
+    💬 WhatsApp
+  </button>
+
+  <button
+    class="contact-button sms-button"
+    type="button"
+    data-contact="${escapeHtml(worker.phone || "")}"
+    data-method="sms"
+  >
+    ✉️ SMS
+  </button>
+
+</div>
 
             </div>
 
