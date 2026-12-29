@@ -342,6 +342,31 @@ function openWhatsApp(phone, message) {
 
   window.open(url, "_blank");
 }
+// ===================================
+// SMS CONNECTION
+// ===================================
+
+function openSMS(phone, message) {
+  let number = String(phone || "").replace(/\D/g, "");
+
+  if (number.length === 10) {
+    number = "91" + number;
+  }
+
+  if (number.length < 11 || number.length > 15) {
+    alert(language === "ta"
+      ? "கைபேசி எண்ணைச் சரிபார்க்கவும்."
+      : "Please check the mobile number.");
+    return;
+  }
+
+  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  const separator = isIOS ? "&" : "?";
+
+  window.location.href =
+    "sms:+" + number +
+    separator + "body=" + encodeURIComponent(message);
+}
 
 
 // ===================================
