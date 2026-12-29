@@ -1518,7 +1518,11 @@ workerList.innerHTML = `
           ? "வணக்கம்! Workforce Connect தளத்தில் உங்கள் சுயவிவரத்தைப் பார்த்தேன். உங்களிடம் ஒரு வேலைவாய்ப்பு குறித்து பேச விரும்புகிறேன்."
           : "Hello! I found your profile on Workforce Connect. I would like to discuss a job opportunity with you.";
 
-        openWhatsApp(phone, message);
+if (button.dataset.method === "sms") {
+  openSMS(phone, message);
+} else {
+  openWhatsApp(phone, message);
+}
 
       });
 
