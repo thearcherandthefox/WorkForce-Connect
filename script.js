@@ -839,7 +839,11 @@ async function renderWorkerDashboard() {
             ? "வணக்கம்! Workforce Connect தளத்தில் உங்கள் வேலைவாய்ப்பைப் பார்த்தேன். இந்த வேலைக்கு விண்ணப்பிக்க விரும்புகிறேன்."
             : "Hello! I found your job on Workforce Connect. I am interested in applying for this job.";
 
-          openWhatsApp(selectedJob.phone, message);
+if (button.dataset.method === "sms") {
+  openSMS(selectedJob.phone, message);
+} else {
+  openWhatsApp(selectedJob.phone, message);
+}
         });
       });
     }
@@ -1669,7 +1673,11 @@ async function showJobs() {
             "Company: " + selectedJob.company + "\n\n" +
             "I am interested in applying for this job. Please share more details.";
 
-        openWhatsApp(selectedJob.phone, message);
+if (button.dataset.method === "sms") {
+  openSMS(selectedJob.phone, message);
+} else {
+  openWhatsApp(selectedJob.phone, message);
+}
 
       });
 
